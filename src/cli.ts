@@ -20,7 +20,8 @@ Options: --data <dir> (default: ./data)`;
 async function report(result: RunResult, label: string): Promise<void> {
   const changed = Object.entries(result.outputs).filter(([, s]) => s !== 'unchanged').length
     + result.partitions.filter((p) => p.status !== 'unchanged').length;
-  const statusLine = `Partitions: ${result.partitions.map((p) => `${p.dataset}/${p.date} ${p.status}`).join(', ') || 'none'} · files changed: ${changed}`;
+  const count = (status: string) => result.partitions.filter((p) => p.status === status).length;
+  const statusLine = `Partitions: ${count('created')} created, ${count('updated')} updated, ${count('unchanged')} unchanged · files changed: ${changed}`;
   const summary = renderSummary(result.reports, [statusLine]);
   process.stdout.write(`${summary}\n`);
 
