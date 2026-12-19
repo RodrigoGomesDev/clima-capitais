@@ -5,6 +5,7 @@ import { CITIES } from './cities.js';
 import { SCHEMA_VERSION } from './config.js';
 import { sha256File, writeJsonIfChanged, type WriteStatus } from './load/files.js';
 import { partitionPath, sqlString, type Dataset, type Lake } from './load/lake.js';
+import { buildBadge } from './validate/badge.js';
 import type { QualityReport } from './validate/checks.js';
 
 export interface PartitionEntry {
@@ -88,5 +89,6 @@ export async function writeManifest(lake: Lake): Promise<Record<string, WriteSta
   return {
     'manifest.json': await writeJsonIfChanged(join(lake.root, 'manifest.json'), manifest),
     'marts/quality_history.json': await writeJsonIfChanged(join(lake.root, 'marts', 'quality_history.json'), history),
+    'marts/badge.json': await writeJsonIfChanged(join(lake.root, 'marts', 'badge.json'), buildBadge(reports)),
   };
 }

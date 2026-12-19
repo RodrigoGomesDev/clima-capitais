@@ -33,6 +33,8 @@ describe('runPipeline (end to end with mocked HTTP)', () => {
     };
     expect(manifest.latest_date).toBe('2026-12-18');
     expect(manifest.datasets.hourly.map((p) => p.rows)).toEqual([648, 648, 648]);
+    const badge = JSON.parse(await readFile(join(root, 'marts', 'badge.json'), 'utf8')) as { message: string; color: string };
+    expect(badge).toMatchObject({ message: '2026-12-18 · 18/18 checks', color: 'brightgreen' });
 
     const again = await runPipeline({ root, from: '2026-12-18', to: '2026-12-18', mode: 'backfill', now: NOW, http: { fetch: fakeOpenMeteo(CITIES).fetch }, log: silent });
     expect(again.partitions.map((p) => p.status)).toEqual(['unchanged', 'unchanged']);
@@ -53,5 +55,7 @@ describe('runPipeline (end to end with mocked HTTP)', () => {
     expect(result.partitions).toHaveLength(0);
     const report = JSON.parse(await readFile(join(root, 'quality', '2026-12-18.json'), 'utf8')) as { status: string };
     expect(report.status).toBe('failed');
+    const badge = JSON.parse(await readFile(join(root, 'marts', 'badge.json'), 'utf8')) as { color: string };
+    expect(badge.color).toBe('red');
   });
 });
