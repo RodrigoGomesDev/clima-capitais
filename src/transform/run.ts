@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,6 +38,7 @@ async function exportParquet(lake: Lake, table: string, target: string): Promise
  * has finished loading.
  */
 export async function transform(lake: Lake): Promise<TransformResult> {
+  if (!existsSync(join(lake.root, 'daily'))) return { models: [], outputs: {}, latestDate: null };
   const models = await runModels(lake);
   const marts = join(lake.root, 'marts');
   const outputs: Record<string, WriteStatus> = {};
