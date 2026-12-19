@@ -1,0 +1,145 @@
+{
+  "report_version": 1,
+  "date": "2026-11-28",
+  "mode": "backfill",
+  "schema_version": 1,
+  "status": "passed",
+  "rows": {
+    "hourly": 648,
+    "daily": 27
+  },
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "warned": 0,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "contract.source",
+      "category": "contract",
+      "description": "Every Open-Meteo response matches the source schema (types, array lengths, timestamps)",
+      "status": "pass",
+      "observed": "54 responses valid"
+    },
+    {
+      "id": "contract.timezone",
+      "category": "contract",
+      "description": "Responses use each capital's local timezone",
+      "status": "pass",
+      "observed": "all local timezones honoured"
+    },
+    {
+      "id": "contract.rows",
+      "category": "contract",
+      "description": "Rows match the lake contract (schema_version 1, required weather fields present)",
+      "status": "pass",
+      "observed": "675 rows valid"
+    },
+    {
+      "id": "completeness.cities",
+      "category": "completeness",
+      "description": "All 27 capitals are present in both hourly and daily data",
+      "status": "pass",
+      "observed": "27/27 capitals"
+    },
+    {
+      "id": "completeness.hours",
+      "category": "completeness",
+      "description": "Each capital has exactly 24 hourly rows for the day",
+      "status": "pass",
+      "observed": "24 hours x 27 capitals"
+    },
+    {
+      "id": "completeness.air_quality",
+      "category": "completeness",
+      "description": "Air-quality series have at least 18/24 hours per capital",
+      "status": "pass",
+      "observed": "no gaps"
+    },
+    {
+      "id": "range.temperature",
+      "category": "range",
+      "description": "temperature_c, temp_max_c, temp_min_c, temp_mean_c within [-10, 50]",
+      "status": "pass",
+      "observed": "all values in range"
+    },
+    {
+      "id": "range.apparent_temperature",
+      "category": "range",
+      "description": "apparent_temperature_c within [-20, 65]",
+      "status": "pass",
+      "observed": "all values in range"
+    },
+    {
+      "id": "range.humidity_and_cloud",
+      "category": "range",
+      "description": "relative_humidity_pct, cloud_cover_pct within [0, 100]",
+      "status": "pass",
+      "observed": "all values in range"
+    },
+    {
+      "id": "range.precipitation",
+      "category": "range",
+      "description": "precipitation_mm within [0, 500]",
+      "status": "pass",
+      "observed": "all values in range"
+    },
+    {
+      "id": "range.wind",
+      "category": "range",
+      "description": "wind_speed_kmh, wind_speed_max_kmh within [0, 250]",
+      "status": "pass",
+      "observed": "all values in range"
+    },
+    {
+      "id": "range.pollutants",
+      "category": "range",
+      "description": "pm2_5, pm10, o3, no2, pm2_5_mean, pm2_5_max, pm10_mean, o3_max, no2_mean within [0, 2000]",
+      "status": "pass",
+      "observed": "all values in range"
+    },
+    {
+      "id": "range.aqi",
+      "category": "range",
+      "description": "european_aqi, us_aqi, european_aqi_max, us_aqi_max within [0, 500]",
+      "status": "pass",
+      "observed": "all values in range"
+    },
+    {
+      "id": "uniqueness.hourly",
+      "category": "uniqueness",
+      "description": "No duplicate (uf, time_local) in hourly rows",
+      "status": "pass",
+      "observed": "648 unique keys"
+    },
+    {
+      "id": "uniqueness.daily",
+      "category": "uniqueness",
+      "description": "No duplicate uf in daily rows",
+      "status": "pass",
+      "observed": "27 unique keys"
+    },
+    {
+      "id": "consistency.daily_vs_hourly",
+      "category": "consistency",
+      "description": "Daily max/min temperatures agree with the hourly series (±1.5 °C)",
+      "status": "pass",
+      "observed": "daily and hourly agree"
+    },
+    {
+      "id": "freshness.complete_day",
+      "category": "freshness",
+      "description": "Target day is a complete day in America/Sao_Paulo (never today or the future)",
+      "status": "pass",
+      "observed": "2026-11-28 is complete"
+    },
+    {
+      "id": "freshness.last_hour",
+      "category": "freshness",
+      "description": "Every capital has temperature and US AQI for 23:00, so the source covered the whole day",
+      "status": "pass",
+      "observed": "last hour present everywhere"
+    }
+  ]
+}

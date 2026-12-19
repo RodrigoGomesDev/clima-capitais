@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-16",
+  "history": {
+    "first": "2026-11-04",
+    "days": 43
+  },
+  "national": {
+    "capitals": 27,
+    "pm2_5_mean": 9.4,
+    "us_aqi_max": 160,
+    "temp_max_c": 39.1,
+    "temp_min_c": 17.5,
+    "precipitation_total_mm": 124.4
+  },
+  "rankings": {
+    "coldest": [
+      {
+        "rank": 1,
+        "uf": "PR",
+        "city": "Curitiba",
+        "value": 17.5
+      },
+      {
+        "rank": 2,
+        "uf": "MS",
+        "city": "Campo Grande",
+        "value": 19.5
+      },
+      {
+        "rank": 3,
+        "uf": "RS",
+        "city": "Porto Alegre",
+        "value": 19.7
+      },
+      {
+        "rank": 4,
+        "uf": "SP",
+        "city": "São Paulo",
+        "value": 20.4
+      },
+      {
+        "rank": 5,
+        "uf": "DF",
+        "city": "Brasília",
+        "value": 20.9
+      }
+    ],
+    "highest_us_aqi": [
+      {
+        "rank": 1,
+        "uf": "RJ",
+        "city": "Rio de Janeiro",
+        "value": 160
+      },
+      {
+        "rank": 2,
+        "uf": "MG",
+        "city": "Belo Horizonte",
+        "value": 78
+      },
+      {
+        "rank": 3,
+        "uf": "SP",
+        "city": "São Paulo",
+        "value": 71
+      },
+      {
+        "rank": 4,
+        "uf": "AM",
+        "city": "Manaus",
+        "value": 70
+      },
+      {
+        "rank": 5,
+        "uf": "SC",
+        "city": "Florianópolis",
+        "value": 60
+      }
+    ],
+    "hottest": [
+      {
+        "rank": 1,
+        "uf": "PI",
+        "city": "Teresina",
+        "value": 39.1
+      },
+      {
+        "rank": 2,
+        "uf": "ES",
+        "city": "Vitória",
+        "value": 34.2
+      },
+      {
+        "rank": 3,
+        "uf": "MG",
+        "city": "Belo Horizonte",
+        "value": 33.6
+      },
+      {
+        "rank": 4,
+        "uf": "PA",
+        "city": "Belém",
+        "value": 33.4
+      },
+      {
+        "rank": 5,
+        "uf": "RR",
+        "city": "Boa Vista",
+        "value": 33.1
+      }
+    ],
+    "most_polluted_pm2_5": [
+      {
+        "rank": 1,
+        "uf": "AM",
+        "city": "Manaus",
+        "value": 19.6
+      },
+      {
+        "rank": 2,
+        "uf": "RJ",
+        "city": "Rio de Janeiro",
+        "value": 17.7
+      },
+      {
+        "rank": 3,
+        "uf": "SP",
+        "city": "São Paulo",
+        "value": 16.3
+      },
+      {
+        "rank": 4,
+        "uf": "RO",
+        "city": "Porto Velho",
+        "value": 11.2
+      },
+      {
+        "rank": 5,
+        "uf": "PI",
+        "city": "Teresina",
+        "value": 10.4
+      }
+    ],
+    "wettest": [
+      {
+        "rank": 1,
+        "uf": "RO",
+        "city": "Porto Velho",
+        "value": 19.8
+      },
+      {
+        "rank": 2,
+        "uf": "SP",
+        "city": "São Paulo",
+        "value": 18.7
+      },
+      {
+        "rank": 3,
+        "uf": "MT",
+        "city": "Cuiabá",
+        "value": 13.7
+      },
+      {
+        "rank": 4,
+        "uf": "PR",
+        "city": "Curitiba",
+        "value": 12.3
+      },
+      {
+        "rank": 5,
+        "uf": "DF",
+        "city": "Brasília",
+        "value": 10.9
+      }
+    ]
+  },
+  "anomalies": [
+    {
+      "uf": "MG",
+      "city": "Belo Horizonte",
+      "metric": "temp_max_c",
+      "value": 33.6,
+      "baseline_mean": 28.34,
+      "baseline_std": 1.96,
+      "baseline_days": 30,
+      "z_score": 2.68
+    },
+    {
+      "uf": "MS",
+      "city": "Campo Grande",
+      "metric": "temp_min_c",
+      "value": 19.5,
+      "baseline_mean": 22.06,
+      "baseline_std": 1.07,
+      "baseline_days": 30,
+      "z_score": -2.39
+    },
+    {
+      "uf": "MT",
+      "city": "Cuiabá",
+      "metric": "temp_max_c",
+      "value": 29.4,
+      "baseline_mean": 34.07,
+      "baseline_std": 2.01,
+      "baseline_days": 30,
+      "z_score": -2.32
+    },
+    {
+      "uf": "MG",
+      "city": "Belo Horizonte",
+      "metric": "temp_min_c",
+      "value": 22.4,
+      "baseline_mean": 19.89,
+      "baseline_std": 1.18,
+      "baseline_days": 30,
+      "z_score": 2.12
+    }
+  ]
+}

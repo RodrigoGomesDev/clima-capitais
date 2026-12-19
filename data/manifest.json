@@ -1,0 +1,872 @@
+{
+  "schema_version": 1,
+  "source": {
+    "name": "Open-Meteo",
+    "url": "https://open-meteo.com/",
+    "license": "CC BY 4.0",
+    "apis": [
+      "Forecast API (past days)",
+      "Air Quality API (CAMS)"
+    ]
+  },
+  "latest_date": "2026-12-16",
+  "cities": [
+    {
+      "uf": "AC",
+      "name": "Rio Branco",
+      "ibge_code": 1200401,
+      "region": "N",
+      "timezone": "America/Rio_Branco",
+      "latitude": -9.9747,
+      "longitude": -67.8243
+    },
+    {
+      "uf": "AL",
+      "name": "Maceió",
+      "ibge_code": 2704302,
+      "region": "NE",
+      "timezone": "America/Maceio",
+      "latitude": -9.6658,
+      "longitude": -35.7353
+    },
+    {
+      "uf": "AP",
+      "name": "Macapá",
+      "ibge_code": 1600303,
+      "region": "N",
+      "timezone": "America/Belem",
+      "latitude": 0.0349,
+      "longitude": -51.0694
+    },
+    {
+      "uf": "AM",
+      "name": "Manaus",
+      "ibge_code": 1302603,
+      "region": "N",
+      "timezone": "America/Manaus",
+      "latitude": -3.119,
+      "longitude": -60.0217
+    },
+    {
+      "uf": "BA",
+      "name": "Salvador",
+      "ibge_code": 2927408,
+      "region": "NE",
+      "timezone": "America/Bahia",
+      "latitude": -12.9777,
+      "longitude": -38.5016
+    },
+    {
+      "uf": "CE",
+      "name": "Fortaleza",
+      "ibge_code": 2304400,
+      "region": "NE",
+      "timezone": "America/Fortaleza",
+      "latitude": -3.7319,
+      "longitude": -38.5267
+    },
+    {
+      "uf": "DF",
+      "name": "Brasília",
+      "ibge_code": 5300108,
+      "region": "CO",
+      "timezone": "America/Sao_Paulo",
+      "latitude": -15.7939,
+      "longitude": -47.8828
+    },
+    {
+      "uf": "ES",
+      "name": "Vitória",
+      "ibge_code": 3205309,
+      "region": "SE",
+      "timezone": "America/Sao_Paulo",
+      "latitude": -20.3155,
+      "longitude": -40.3128
+    },
+    {
+      "uf": "GO",
+      "name": "Goiânia",
+      "ibge_code": 5208707,
+      "region": "CO",
+      "timezone": "America/Sao_Paulo",
+      "latitude": -16.6869,
+      "longitude": -49.2648
+    },
+    {
+      "uf": "MA",
+      "name": "São Luís",
+      "ibge_code": 2111300,
+      "region": "NE",
+      "timezone": "America/Fortaleza",
+      "latitude": -2.5307,
+      "longitude": -44.3068
+    },
+    {
+      "uf": "MT",
+      "name": "Cuiabá",
+      "ibge_code": 5103403,
+      "region": "CO",
+      "timezone": "America/Cuiaba",
+      "latitude": -15.6014,
+      "longitude": -56.0979
+    },
+    {
+      "uf": "MS",
+      "name": "Campo Grande",
+      "ibge_code": 5002704,
+      "region": "CO",
+      "timezone": "America/Campo_Grande",
+      "latitude": -20.4697,
+      "longitude": -54.6201
+    },
+    {
+      "uf": "MG",
+      "name": "Belo Horizonte",
+      "ibge_code": 3106200,
+      "region": "SE",
+      "timezone": "America/Sao_Paulo",
+      "latitude": -19.9167,
+      "longitude": -43.9345
+    },
+    {
+      "uf": "PA",
+      "name": "Belém",
+      "ibge_code": 1501402,
+      "region": "N",
+      "timezone": "America/Belem",
+      "latitude": -1.4558,
+      "longitude": -48.4902
+    },
+    {
+      "uf": "PB",
+      "name": "João Pessoa",
+      "ibge_code": 2507507,
+      "region": "NE",
+      "timezone": "America/Fortaleza",
+      "latitude": -7.1195,
+      "longitude": -34.845
+    },
+    {
+      "uf": "PR",
+      "name": "Curitiba",
+      "ibge_code": 4106902,
+      "region": "S",
+      "timezone": "America/Sao_Paulo",
+      "latitude": -25.4284,
+      "longitude": -49.2733
+    },
+    {
+      "uf": "PE",
+      "name": "Recife",
+      "ibge_code": 2611606,
+      "region": "NE",
+      "timezone": "America/Recife",
+      "latitude": -8.0476,
+      "longitude": -34.877
+    },
+    {
+      "uf": "PI",
+      "name": "Teresina",
+      "ibge_code": 2211001,
+      "region": "NE",
+      "timezone": "America/Fortaleza",
+      "latitude": -5.092,
+      "longitude": -42.8038
+    },
+    {
+      "uf": "RJ",
+      "name": "Rio de Janeiro",
+      "ibge_code": 3304557,
+      "region": "SE",
+      "timezone": "America/Sao_Paulo",
+      "latitude": -22.9068,
+      "longitude": -43.1729
+    },
+    {
+      "uf": "RN",
+      "name": "Natal",
+      "ibge_code": 2408102,
+      "region": "NE",
+      "timezone": "America/Fortaleza",
+      "latitude": -5.7945,
+      "longitude": -35.211
+    },
+    {
+      "uf": "RS",
+      "name": "Porto Alegre",
+      "ibge_code": 4314902,
+      "region": "S",
+      "timezone": "America/Sao_Paulo",
+      "latitude": -30.0346,
+      "longitude": -51.2177
+    },
+    {
+      "uf": "RO",
+      "name": "Porto Velho",
+      "ibge_code": 1100205,
+      "region": "N",
+      "timezone": "America/Porto_Velho",
+      "latitude": -8.7612,
+      "longitude": -63.9004
+    },
+    {
+      "uf": "RR",
+      "name": "Boa Vista",
+      "ibge_code": 1400100,
+      "region": "N",
+      "timezone": "America/Boa_Vista",
+      "latitude": 2.8235,
+      "longitude": -60.6758
+    },
+    {
+      "uf": "SC",
+      "name": "Florianópolis",
+      "ibge_code": 4205407,
+      "region": "S",
+      "timezone": "America/Sao_Paulo",
+      "latitude": -27.5954,
+      "longitude": -48.548
+    },
+    {
+      "uf": "SP",
+      "name": "São Paulo",
+      "ibge_code": 3550308,
+      "region": "SE",
+      "timezone": "America/Sao_Paulo",
+      "latitude": -23.5505,
+      "longitude": -46.6333
+    },
+    {
+      "uf": "SE",
+      "name": "Aracaju",
+      "ibge_code": 2800308,
+      "region": "NE",
+      "timezone": "America/Maceio",
+      "latitude": -10.9472,
+      "longitude": -37.0731
+    },
+    {
+      "uf": "TO",
+      "name": "Palmas",
+      "ibge_code": 1721000,
+      "region": "N",
+      "timezone": "America/Araguaina",
+      "latitude": -10.184,
+      "longitude": -48.3336
+    }
+  ],
+  "datasets": {
+    "hourly": [
+      {
+        "date": "2026-11-04",
+        "path": "hourly/date=2026-11-04/part.parquet",
+        "rows": 648,
+        "bytes": 18030,
+        "sha256": "127f7a2cce068e751612d4546fca7ee1f3e702145deee622b9a75ec05a9ca5c0"
+      },
+      {
+        "date": "2026-11-05",
+        "path": "hourly/date=2026-11-05/part.parquet",
+        "rows": 648,
+        "bytes": 17851,
+        "sha256": "d1388392038a5c6a923aef075cd812bf2000e9ddd96425521d5975f4e5e0d70c"
+      },
+      {
+        "date": "2026-11-06",
+        "path": "hourly/date=2026-11-06/part.parquet",
+        "rows": 648,
+        "bytes": 17745,
+        "sha256": "f75c7f6b7eb3ded71f2afa08ba861f7adb3c87ea777da7683252a2bdb2c46442"
+      },
+      {
+        "date": "2026-11-07",
+        "path": "hourly/date=2026-11-07/part.parquet",
+        "rows": 648,
+        "bytes": 17903,
+        "sha256": "76f93502f2824b6200a284d0b03cabc747e765922d3017bfc37747e76743f200"
+      },
+      {
+        "date": "2026-11-08",
+        "path": "hourly/date=2026-11-08/part.parquet",
+        "rows": 648,
+        "bytes": 17470,
+        "sha256": "06075dc14a421aad7120c74955760dfcec3079b086a2cc88465975a333d2010d"
+      },
+      {
+        "date": "2026-11-09",
+        "path": "hourly/date=2026-11-09/part.parquet",
+        "rows": 648,
+        "bytes": 17390,
+        "sha256": "25800a72ebdb7c72065af1a679c9f85a070bbac3834681042333b669035a2eee"
+      },
+      {
+        "date": "2026-11-10",
+        "path": "hourly/date=2026-11-10/part.parquet",
+        "rows": 648,
+        "bytes": 17616,
+        "sha256": "96118d56bcbb0cd2f7c926a7057adc892c5eafdfcbed9994cacb68b5879e2abb"
+      },
+      {
+        "date": "2026-11-11",
+        "path": "hourly/date=2026-11-11/part.parquet",
+        "rows": 648,
+        "bytes": 17836,
+        "sha256": "7b356dd096bf930218167bb430ee7c005d0a64d003227ae2bcaa23d254d1b86e"
+      },
+      {
+        "date": "2026-11-12",
+        "path": "hourly/date=2026-11-12/part.parquet",
+        "rows": 648,
+        "bytes": 17533,
+        "sha256": "6494bb1b2f9350a4b5b7472ee94865bef9068773600e90f7c0c00819be96bd0d"
+      },
+      {
+        "date": "2026-11-13",
+        "path": "hourly/date=2026-11-13/part.parquet",
+        "rows": 648,
+        "bytes": 17798,
+        "sha256": "3c1e4e6cda4faa2d5157e1a70dec23f512635fac6a5c86460e831615aea97b00"
+      },
+      {
+        "date": "2026-11-14",
+        "path": "hourly/date=2026-11-14/part.parquet",
+        "rows": 648,
+        "bytes": 17649,
+        "sha256": "08e6f9960c766b25f58e7e13a7f185251eda88028e7731d1f2333015123034e6"
+      },
+      {
+        "date": "2026-11-15",
+        "path": "hourly/date=2026-11-15/part.parquet",
+        "rows": 648,
+        "bytes": 17645,
+        "sha256": "b9c0376f3da388abdca1df9fd9c2bb25f6ee143539cc2524281aa325e9efb2dd"
+      },
+      {
+        "date": "2026-11-16",
+        "path": "hourly/date=2026-11-16/part.parquet",
+        "rows": 648,
+        "bytes": 17500,
+        "sha256": "b96fbce7b340123be8554266dff39ceb1a4b2dea2fc4d8d429ab62b376bf3096"
+      },
+      {
+        "date": "2026-11-17",
+        "path": "hourly/date=2026-11-17/part.parquet",
+        "rows": 648,
+        "bytes": 17654,
+        "sha256": "bd18bc18bb86b908c02ddcd3428daf33e24d70efa89f0f4cc0e7863de43d8b9a"
+      },
+      {
+        "date": "2026-11-18",
+        "path": "hourly/date=2026-11-18/part.parquet",
+        "rows": 648,
+        "bytes": 17748,
+        "sha256": "d85d280f1a95fd5c3ce4907c7bc853acf3723cff4d8a9fbecf582ff2c987f705"
+      },
+      {
+        "date": "2026-11-19",
+        "path": "hourly/date=2026-11-19/part.parquet",
+        "rows": 648,
+        "bytes": 17719,
+        "sha256": "8c5c8192ec90dd4295e6af13bbe0538a2e086f691bcad7457c8c5dd2cc27c481"
+      },
+      {
+        "date": "2026-11-20",
+        "path": "hourly/date=2026-11-20/part.parquet",
+        "rows": 648,
+        "bytes": 17850,
+        "sha256": "8a6b1083b9716830b2e729738f78919527dca58f36502ec68fbb7268c3e36cfe"
+      },
+      {
+        "date": "2026-11-21",
+        "path": "hourly/date=2026-11-21/part.parquet",
+        "rows": 648,
+        "bytes": 17644,
+        "sha256": "8725425b4e1bfe984e6ee9f007de9dfb285e6123dc93c131608fb2154e91b92a"
+      },
+      {
+        "date": "2026-11-22",
+        "path": "hourly/date=2026-11-22/part.parquet",
+        "rows": 648,
+        "bytes": 17813,
+        "sha256": "e9e83338905e268a241960872d4e65922c5c091b4d761291c9c8e5e251bad0de"
+      },
+      {
+        "date": "2026-11-23",
+        "path": "hourly/date=2026-11-23/part.parquet",
+        "rows": 648,
+        "bytes": 17834,
+        "sha256": "93941ab712c8a23d3896984cf7e6dc36001311a9d290e929fb0fe0de175b9793"
+      },
+      {
+        "date": "2026-11-24",
+        "path": "hourly/date=2026-11-24/part.parquet",
+        "rows": 648,
+        "bytes": 17867,
+        "sha256": "420ee085ce7db55165ca4a401dd843fea075ee1d1f7b5c9a3950fbab26e96512"
+      },
+      {
+        "date": "2026-11-25",
+        "path": "hourly/date=2026-11-25/part.parquet",
+        "rows": 648,
+        "bytes": 17932,
+        "sha256": "4cae5ea22738243355053cbf17af336d79614de99e6e570a05491a7121fb8b8d"
+      },
+      {
+        "date": "2026-11-26",
+        "path": "hourly/date=2026-11-26/part.parquet",
+        "rows": 648,
+        "bytes": 17984,
+        "sha256": "690b19455ec46ec6f2c50e4bff21fd212268668c2f4b2fa678a8baa7d8fe6f49"
+      },
+      {
+        "date": "2026-11-27",
+        "path": "hourly/date=2026-11-27/part.parquet",
+        "rows": 648,
+        "bytes": 17580,
+        "sha256": "3eb7db11966fd493728dcfc16d217eb52550c7633b30962b9981f1aad3a65e63"
+      },
+      {
+        "date": "2026-11-28",
+        "path": "hourly/date=2026-11-28/part.parquet",
+        "rows": 648,
+        "bytes": 17523,
+        "sha256": "e8c1d2a059c4417a9fcb87997f6fad784e3819e824cd3fe1b89a7c62208607a7"
+      },
+      {
+        "date": "2026-11-29",
+        "path": "hourly/date=2026-11-29/part.parquet",
+        "rows": 648,
+        "bytes": 17279,
+        "sha256": "eca02dddd21a5c414e9734ac2728989c4afabd7eb4442e86d09edbd0e20a6c3b"
+      },
+      {
+        "date": "2026-11-30",
+        "path": "hourly/date=2026-11-30/part.parquet",
+        "rows": 648,
+        "bytes": 17414,
+        "sha256": "b7d74da23a85a18cbbe4dbd57a0509be41bc7f89174beb6cad1d08d9dd313592"
+      },
+      {
+        "date": "2026-12-01",
+        "path": "hourly/date=2026-12-01/part.parquet",
+        "rows": 648,
+        "bytes": 17659,
+        "sha256": "f085e1fbb21dbb4df954b1dc5859907c51b9b55c5ac362f244b4ad3757f6b47c"
+      },
+      {
+        "date": "2026-12-02",
+        "path": "hourly/date=2026-12-02/part.parquet",
+        "rows": 648,
+        "bytes": 17756,
+        "sha256": "ef25ceacfc25f910e9bd4e1bc3bc07257cdea93b7bd06619baadbdae10a49a34"
+      },
+      {
+        "date": "2026-12-03",
+        "path": "hourly/date=2026-12-03/part.parquet",
+        "rows": 648,
+        "bytes": 17633,
+        "sha256": "906e383f982298d203535e0210b84e631d012825642d58e049f9cad0f35eed05"
+      },
+      {
+        "date": "2026-12-04",
+        "path": "hourly/date=2026-12-04/part.parquet",
+        "rows": 648,
+        "bytes": 17344,
+        "sha256": "ba934d9ffb46d7ebcf8efe96b6f24b664ac476824547598a68245ec1d69737d3"
+      },
+      {
+        "date": "2026-12-05",
+        "path": "hourly/date=2026-12-05/part.parquet",
+        "rows": 648,
+        "bytes": 17081,
+        "sha256": "56220bb72e5ed6729eb58c00c732e35b7b5de0e09d5ca885a93033ff8b916ad3"
+      },
+      {
+        "date": "2026-12-06",
+        "path": "hourly/date=2026-12-06/part.parquet",
+        "rows": 648,
+        "bytes": 17398,
+        "sha256": "41039e58be6c06a4447054d15d41cdae6883d7e56bde56d0cb0fa8898e981bdc"
+      },
+      {
+        "date": "2026-12-07",
+        "path": "hourly/date=2026-12-07/part.parquet",
+        "rows": 648,
+        "bytes": 17269,
+        "sha256": "90802a7b969d21fb36e2e4cac49c89181ff99263bbd9eb8f37f81c23bebe2d9b"
+      },
+      {
+        "date": "2026-12-08",
+        "path": "hourly/date=2026-12-08/part.parquet",
+        "rows": 648,
+        "bytes": 17729,
+        "sha256": "161e049bdc9ff12b43d0b7d2760d9ebfbecbeabad1adc0906e963e1c1ded0b81"
+      },
+      {
+        "date": "2026-12-09",
+        "path": "hourly/date=2026-12-09/part.parquet",
+        "rows": 648,
+        "bytes": 17646,
+        "sha256": "1d3c295ab754e939d807551da14227cf369d472c1abefe0b36a23c742c91f349"
+      },
+      {
+        "date": "2026-12-10",
+        "path": "hourly/date=2026-12-10/part.parquet",
+        "rows": 648,
+        "bytes": 17463,
+        "sha256": "73df5066984a441572aeb26ac532970bcd8255e4f856b2b000ed5b83d0a7c851"
+      },
+      {
+        "date": "2026-12-11",
+        "path": "hourly/date=2026-12-11/part.parquet",
+        "rows": 648,
+        "bytes": 17535,
+        "sha256": "045086776256a1a832b09dfe309555a677acbb35734a60a81de00353bf016d22"
+      },
+      {
+        "date": "2026-12-12",
+        "path": "hourly/date=2026-12-12/part.parquet",
+        "rows": 648,
+        "bytes": 17593,
+        "sha256": "7801cbe805a2823ab3c2270503e52ec63202a10c5644baac8f09d4d638952d2c"
+      },
+      {
+        "date": "2026-12-13",
+        "path": "hourly/date=2026-12-13/part.parquet",
+        "rows": 648,
+        "bytes": 17512,
+        "sha256": "7e22db1a59cafe2ea89edee723d4a11d7df093b41db535875fffa4157f182f3a"
+      },
+      {
+        "date": "2026-12-14",
+        "path": "hourly/date=2026-12-14/part.parquet",
+        "rows": 648,
+        "bytes": 17558,
+        "sha256": "068d2e970fd84b21bc22e5f7b1cf9c37d34ddc14a698ffae0f1ae674c3012633"
+      },
+      {
+        "date": "2026-12-15",
+        "path": "hourly/date=2026-12-15/part.parquet",
+        "rows": 648,
+        "bytes": 17556,
+        "sha256": "e114d8df7ea72bc0572592aa788449df338d7b8c4b553c31c06bed2ff4ecd42b"
+      },
+      {
+        "date": "2026-12-16",
+        "path": "hourly/date=2026-12-16/part.parquet",
+        "rows": 648,
+        "bytes": 17563,
+        "sha256": "3bc47ed81de17c0b3953da3afd311a9b5abd24e6066379492ca11a0e57c7ff10"
+      }
+    ],
+    "daily": [
+      {
+        "date": "2026-11-04",
+        "path": "daily/date=2026-11-04/part.parquet",
+        "rows": 27,
+        "bytes": 4595,
+        "sha256": "732b99e7ce2b668eed168c798037c0aa3dbb2261b2aa4d62e04bbae2689d28e1"
+      },
+      {
+        "date": "2026-11-05",
+        "path": "daily/date=2026-11-05/part.parquet",
+        "rows": 27,
+        "bytes": 4627,
+        "sha256": "491196a2ace2d8edfef6aa8977b2eeb25d668e1bf0194b5819396aa47a2e0c2d"
+      },
+      {
+        "date": "2026-11-06",
+        "path": "daily/date=2026-11-06/part.parquet",
+        "rows": 27,
+        "bytes": 4620,
+        "sha256": "9b7e218d0cf73fb347d5a351c873d33ae15c7166caa00bc6468a04d16457e3cc"
+      },
+      {
+        "date": "2026-11-07",
+        "path": "daily/date=2026-11-07/part.parquet",
+        "rows": 27,
+        "bytes": 4566,
+        "sha256": "a5c8089b1852643651e69b7956e30299c8d3725efc13d7119aac95477e2c4768"
+      },
+      {
+        "date": "2026-11-08",
+        "path": "daily/date=2026-11-08/part.parquet",
+        "rows": 27,
+        "bytes": 4587,
+        "sha256": "b61f494e9386c489fdf17f27b7043568e42d45ffd54b89ca1d96601a2c246d27"
+      },
+      {
+        "date": "2026-11-09",
+        "path": "daily/date=2026-11-09/part.parquet",
+        "rows": 27,
+        "bytes": 4563,
+        "sha256": "293167bd89eef91cb5389bc3b6cb139072b10798f8ccdb5da51d8af0d0134d5c"
+      },
+      {
+        "date": "2026-11-10",
+        "path": "daily/date=2026-11-10/part.parquet",
+        "rows": 27,
+        "bytes": 4579,
+        "sha256": "60a9d3bca9f384d8f809a1268cb0b8445997820c3edabe876028492ccce1e816"
+      },
+      {
+        "date": "2026-11-11",
+        "path": "daily/date=2026-11-11/part.parquet",
+        "rows": 27,
+        "bytes": 4604,
+        "sha256": "d20f7722c6a46fbbf2a42a75d77cd77df58ff5add3c76596f0a2c156b90d3c89"
+      },
+      {
+        "date": "2026-11-12",
+        "path": "daily/date=2026-11-12/part.parquet",
+        "rows": 27,
+        "bytes": 4590,
+        "sha256": "0b7d0ff6ba1b7eeeae0a027f6dace6fe07196aa1be5955cd19d444e529c9840d"
+      },
+      {
+        "date": "2026-11-13",
+        "path": "daily/date=2026-11-13/part.parquet",
+        "rows": 27,
+        "bytes": 4606,
+        "sha256": "49837fceebe50a23c1f07a942a1d3ba4905a518041dece9a11c4620bacbe02a6"
+      },
+      {
+        "date": "2026-11-14",
+        "path": "daily/date=2026-11-14/part.parquet",
+        "rows": 27,
+        "bytes": 4596,
+        "sha256": "d20a4d14a301697808e872170b1e6dfdde4d827079fda0ee73d86facb94629e2"
+      },
+      {
+        "date": "2026-11-15",
+        "path": "daily/date=2026-11-15/part.parquet",
+        "rows": 27,
+        "bytes": 4585,
+        "sha256": "24f6d0aeebd4929da2543c75cc3aed2215578ad14a2633c841c95384b8b272e9"
+      },
+      {
+        "date": "2026-11-16",
+        "path": "daily/date=2026-11-16/part.parquet",
+        "rows": 27,
+        "bytes": 4604,
+        "sha256": "aca691e7c606d12973766604568bc52c3ea99a7fc7f1be608e2e9100986820e6"
+      },
+      {
+        "date": "2026-11-17",
+        "path": "daily/date=2026-11-17/part.parquet",
+        "rows": 27,
+        "bytes": 4591,
+        "sha256": "1319bd134bcac50956a70d60119b1c9fc1bb1d32b0f3fb2149c6f97ca71f8fff"
+      },
+      {
+        "date": "2026-11-18",
+        "path": "daily/date=2026-11-18/part.parquet",
+        "rows": 27,
+        "bytes": 4568,
+        "sha256": "347bbac9c130bc3b3a7ae453ddd2b0315670da2be0af6a354fa54fefa525c5af"
+      },
+      {
+        "date": "2026-11-19",
+        "path": "daily/date=2026-11-19/part.parquet",
+        "rows": 27,
+        "bytes": 4599,
+        "sha256": "655078657fd87d17667146daa11cc1515ac21c7b8afc53ce02d71a90b953fe39"
+      },
+      {
+        "date": "2026-11-20",
+        "path": "daily/date=2026-11-20/part.parquet",
+        "rows": 27,
+        "bytes": 4617,
+        "sha256": "b2e89d801b27188048794703d96c5ab0b1a9ed898c654fa8020c90f6700f8709"
+      },
+      {
+        "date": "2026-11-21",
+        "path": "daily/date=2026-11-21/part.parquet",
+        "rows": 27,
+        "bytes": 4563,
+        "sha256": "d685db5c7ad69861725654be66f87e67b672bf5be2dfe0db2bab1244c68a1503"
+      },
+      {
+        "date": "2026-11-22",
+        "path": "daily/date=2026-11-22/part.parquet",
+        "rows": 27,
+        "bytes": 4584,
+        "sha256": "4652cfa55435683eca77f0c8d8cb2d3e199903d44515056706c7b437617b294c"
+      },
+      {
+        "date": "2026-11-23",
+        "path": "daily/date=2026-11-23/part.parquet",
+        "rows": 27,
+        "bytes": 4603,
+        "sha256": "97ff10d6e5f41a52e0c3004e6665c4eae5a2c379b903d3bb9bc19e61033f5897"
+      },
+      {
+        "date": "2026-11-24",
+        "path": "daily/date=2026-11-24/part.parquet",
+        "rows": 27,
+        "bytes": 4605,
+        "sha256": "efa373c40ecd70ddbe5b8e5390a562c5b117787e19f71c71a70ce4cf66965448"
+      },
+      {
+        "date": "2026-11-25",
+        "path": "daily/date=2026-11-25/part.parquet",
+        "rows": 27,
+        "bytes": 4595,
+        "sha256": "2a187cb8725b3bacf6da3bd241227f5664f9239d933ec1c2c6ba961d2db5444c"
+      },
+      {
+        "date": "2026-11-26",
+        "path": "daily/date=2026-11-26/part.parquet",
+        "rows": 27,
+        "bytes": 4616,
+        "sha256": "f74eae3057923c062d067ff1efba4fa0479397036892a39b3a1c0d3ec33b050e"
+      },
+      {
+        "date": "2026-11-27",
+        "path": "daily/date=2026-11-27/part.parquet",
+        "rows": 27,
+        "bytes": 4601,
+        "sha256": "382b845d5850e6a18c73e9b9887885b081e9d1743f731d868aa5d09c8db6d864"
+      },
+      {
+        "date": "2026-11-28",
+        "path": "daily/date=2026-11-28/part.parquet",
+        "rows": 27,
+        "bytes": 4646,
+        "sha256": "6bce8bd4661bbc4d81dd7f6118c1351387f7af6306ee41576f2fccd7e7acd397"
+      },
+      {
+        "date": "2026-11-29",
+        "path": "daily/date=2026-11-29/part.parquet",
+        "rows": 27,
+        "bytes": 4578,
+        "sha256": "7054f498c28fd99ec5791971f95709ffef723702ddff469dc539beec062e1f14"
+      },
+      {
+        "date": "2026-11-30",
+        "path": "daily/date=2026-11-30/part.parquet",
+        "rows": 27,
+        "bytes": 4592,
+        "sha256": "82c8d75f5cc92b557dbe698a4d92739221f490c7a7947768dbaac77bff81b564"
+      },
+      {
+        "date": "2026-12-01",
+        "path": "daily/date=2026-12-01/part.parquet",
+        "rows": 27,
+        "bytes": 4602,
+        "sha256": "7401c10b10d015349d0717f51238173d27357133d5dd305393d099e11fb8722e"
+      },
+      {
+        "date": "2026-12-02",
+        "path": "daily/date=2026-12-02/part.parquet",
+        "rows": 27,
+        "bytes": 4589,
+        "sha256": "e8274f462ed0a64ed431711849095ea170f00d52e68dcdb8980f14a209af1aa8"
+      },
+      {
+        "date": "2026-12-03",
+        "path": "daily/date=2026-12-03/part.parquet",
+        "rows": 27,
+        "bytes": 4616,
+        "sha256": "2f5dd4c65bb2c0afa1ec4d39912b4784a780724b6b2ff9aab21b79917c80ea03"
+      },
+      {
+        "date": "2026-12-04",
+        "path": "daily/date=2026-12-04/part.parquet",
+        "rows": 27,
+        "bytes": 4562,
+        "sha256": "79d52ecf6d697760d18c6d30fa9cf2ab3e0de0a7690aaca909d6832ac11c2947"
+      },
+      {
+        "date": "2026-12-05",
+        "path": "daily/date=2026-12-05/part.parquet",
+        "rows": 27,
+        "bytes": 4569,
+        "sha256": "4b519c5c2c298b5a497207738971eb360547cb02cc8cae53f562589b56377b3e"
+      },
+      {
+        "date": "2026-12-06",
+        "path": "daily/date=2026-12-06/part.parquet",
+        "rows": 27,
+        "bytes": 4571,
+        "sha256": "8cba0873811bfc7d16e42e4782b85675e5b82b053cb8c69b7beb228eb9e1e448"
+      },
+      {
+        "date": "2026-12-07",
+        "path": "daily/date=2026-12-07/part.parquet",
+        "rows": 27,
+        "bytes": 4618,
+        "sha256": "b86daed9abeb6c235aea41646bb2a30f593b8a1a7cab0427315c27d2a30a892f"
+      },
+      {
+        "date": "2026-12-08",
+        "path": "daily/date=2026-12-08/part.parquet",
+        "rows": 27,
+        "bytes": 4590,
+        "sha256": "fbe685df2dd96b02321c34f4021e9991f56b9c36e5126c633c8fafda89bf49d2"
+      },
+      {
+        "date": "2026-12-09",
+        "path": "daily/date=2026-12-09/part.parquet",
+        "rows": 27,
+        "bytes": 4621,
+        "sha256": "9bada9f0bf2a85e7568b4b02399ec99c2082c2aeae725dac28ec3203d6aad056"
+      },
+      {
+        "date": "2026-12-10",
+        "path": "daily/date=2026-12-10/part.parquet",
+        "rows": 27,
+        "bytes": 4599,
+        "sha256": "f2c9f3376e0548f4754c1f65182fe4ccaa5b01a84ddf6748a238e93bcbe5f2dc"
+      },
+      {
+        "date": "2026-12-11",
+        "path": "daily/date=2026-12-11/part.parquet",
+        "rows": 27,
+        "bytes": 4557,
+        "sha256": "f221dc251e599f2499cc3995ef2e4910e8183f67be375036498ebf1025b3df87"
+      },
+      {
+        "date": "2026-12-12",
+        "path": "daily/date=2026-12-12/part.parquet",
+        "rows": 27,
+        "bytes": 4600,
+        "sha256": "7c7abcde52fab38c53e863446a6547ad8f8c5fecfc7c0ab6241952653c8cae1a"
+      },
+      {
+        "date": "2026-12-13",
+        "path": "daily/date=2026-12-13/part.parquet",
+        "rows": 27,
+        "bytes": 4558,
+        "sha256": "9382592fd0c18898edbaadd6b64772d7eb122ee53a8fb573ca7913aed827ea4a"
+      },
+      {
+        "date": "2026-12-14",
+        "path": "daily/date=2026-12-14/part.parquet",
+        "rows": 27,
+        "bytes": 4604,
+        "sha256": "0f77a9e38d792564aa0fbe27be2f636269563cd353b703cbea3009c44819fde0"
+      },
+      {
+        "date": "2026-12-15",
+        "path": "daily/date=2026-12-15/part.parquet",
+        "rows": 27,
+        "bytes": 4563,
+        "sha256": "2ec29f646b1ee71a429e30a45d4db6b36d11b1837af9f05c06cc2b2559deef95"
+      },
+      {
+        "date": "2026-12-16",
+        "path": "daily/date=2026-12-16/part.parquet",
+        "rows": 27,
+        "bytes": 4598,
+        "sha256": "b3143813828e39224813b6ab863c7c90c13e697a383e9939936d59ae1798d561"
+      }
+    ]
+  },
+  "marts": [
+    "marts/rolling_7d.parquet",
+    "marts/anomalies.parquet",
+    "marts/rankings.parquet",
+    "marts/latest.json"
+  ]
+}
