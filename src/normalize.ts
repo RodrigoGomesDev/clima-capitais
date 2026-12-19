@@ -1,5 +1,5 @@
 import type { City } from './cities.js';
-import { AIR_HOURLY, SCHEMA_VERSION, WEATHER_DAILY, WEATHER_HOURLY } from './config.js';
+import { SCHEMA_VERSION, type AIR_HOURLY, type WEATHER_DAILY, type WEATHER_HOURLY } from './config.js';
 import type { AirQualityResponse, DailyRow, HourlyRow, WeatherResponse } from './contracts.js';
 
 /** Rows before the lake contract is enforced: any value may still be null. */

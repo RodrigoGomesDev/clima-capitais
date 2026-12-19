@@ -28,7 +28,7 @@ describe('source contracts', () => {
     expect(AirQualityResponse.safeParse(a).success).toBe(false);
 
     const w = weatherPayload(city, DAY, DAY);
-    w.hourly.time[0] = '2026-12-05 00:00';
+    (w.hourly.time as string[])[0] = '2026-12-05 00:00';
     expect(WeatherResponse.safeParse(w).success).toBe(false);
   });
 
@@ -52,7 +52,7 @@ describe('normalization and lake contract', () => {
     const rows = toHourlyRows(p.city, DAY, p.weather, p.air);
     expect(rows).toHaveLength(24);
     expect(rows.map((r) => r.hour)).toEqual([...Array(24).keys()]);
-    expect(rows.every((r) => r.time_local.startsWith(DAY) && r.date === DAY)).toBe(true);
+    expect(rows.every((r) => r.time_local?.startsWith(DAY) && r.date === DAY)).toBe(true);
     for (const r of rows) expect(HourlyRow.safeParse(r).success).toBe(true);
   });
 

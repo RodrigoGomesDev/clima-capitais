@@ -30,7 +30,7 @@ describe('getJson', () => {
       Response.json({ ok: 2 }),
     );
     const onRetry = vi.fn();
-    const sleep = vi.fn(() => Promise.resolve());
+    const sleep = vi.fn((_ms: number) => Promise.resolve());
     await expect(getJson('https://x.test/b', { fetch, sleep, random: () => 0.5, onRetry, baseDelayMs: 100 })).resolves.toEqual({ ok: 2 });
     expect(fetch).toHaveBeenCalledTimes(4);
     expect(onRetry.mock.calls.map(([i]) => (i as { reason: string }).reason)).toEqual([
@@ -43,7 +43,7 @@ describe('getJson', () => {
 
   it('honours Retry-After', async () => {
     const fetch = sequence(new Response('', { status: 429, headers: { 'retry-after': '2' } }), Response.json({}));
-    const sleep = vi.fn(() => Promise.resolve());
+    const sleep = vi.fn((_ms: number) => Promise.resolve());
     await getJson('https://x.test/c', { fetch, sleep });
     expect(sleep).toHaveBeenCalledWith(2000);
   });

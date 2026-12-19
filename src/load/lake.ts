@@ -1,4 +1,4 @@
-import { DuckDBConnection, DuckDBInstance, type DuckDBAppender } from '@duckdb/node-api';
+import { DuckDBInstance, type DuckDBAppender, type DuckDBConnection } from '@duckdb/node-api';
 import { mkdir, stat } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { DAILY_COLUMNS, HOURLY_COLUMNS, type DailyRow, type HourlyRow } from '../contracts.js';
@@ -37,7 +37,7 @@ function append(appender: DuckDBAppender, type: string, value: unknown): void {
   switch (type) {
     case 'VARCHAR':
     case 'TIMESTAMP': // staged as text, cast in the COPY query
-      return appender.appendVarchar(String(value));
+      return appender.appendVarchar(value as string);
     case 'TINYINT':
       return appender.appendTinyInt(Number(value));
     case 'SMALLINT':
