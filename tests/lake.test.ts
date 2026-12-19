@@ -51,7 +51,7 @@ describe('Lake (idempotent Parquet partitions)', () => {
     expect(h).toMatchObject({ status: 'created', rows: 27 * 24, path: partitionPath(root, 'hourly', DATE) });
     expect(d).toMatchObject({ status: 'created', rows: 27 });
 
-    const [row] = await lake.query<{ n: number; days: number; first: string }>(
+    const row = await lake.one<{ n: number; days: number; first: string }>(
       `SELECT count(*)::INT AS n, count(DISTINCT date)::INT AS days, min(date)::VARCHAR AS first FROM ${lake.glob('hourly')}`,
     );
     expect(row).toEqual({ n: 648, days: 1, first: DATE });
@@ -65,7 +65,7 @@ describe('Lake (idempotent Parquet partitions)', () => {
     expect(b.status).toBe('unchanged');
     expect(b.sha256).toBe(a.sha256);
 
-    const [{ n, keys }] = await lake.query<{ n: number; keys: number }>(
+    const { n, keys } = await lake.one<{ n: number; keys: number }>(
       `SELECT count(*)::INT AS n, count(DISTINCT (uf, time_local))::INT AS keys FROM ${lake.glob('hourly')}`,
     );
     expect(n).toBe(648);
@@ -86,7 +86,7 @@ describe('Lake (idempotent Parquet partitions)', () => {
     const b = await lake.writePartition('daily', DATE, rowsFor(2).daily);
     expect(b.status).toBe('updated');
     expect(b.sha256).not.toBe(a.sha256);
-    const [{ n }] = await lake.query<{ n: number }>(`SELECT count(*)::INT AS n FROM ${lake.glob('daily')}`);
+    const { n } = await lake.one<{ n: number }>(`SELECT count(*)::INT AS n FROM ${lake.glob('daily')}`);
     expect(n).toBe(27);
   });
 

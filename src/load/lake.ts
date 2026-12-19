@@ -114,6 +114,13 @@ export class Lake {
     return reader.getRowObjectsJson() as T[];
   }
 
+  /** Run a query that must return exactly one row. */
+  async one<T = Record<string, unknown>>(sql: string): Promise<T> {
+    const rows = await this.query<T>(sql);
+    if (rows.length !== 1) throw new Error(`Expected one row, got ${rows.length}: ${sql}`);
+    return rows[0] as T;
+  }
+
   glob(dataset: Dataset): string {
     return `read_parquet(${sqlString(join(this.root, dataset, '*', 'part.parquet'))}, hive_partitioning = true, hive_types = {'date': DATE}, union_by_name = true)`;
   }
