@@ -57,11 +57,34 @@ export async function openLake(manifest: Manifest): Promise<Lake> {
   const versionTable = await conn.query('SELECT version() AS v');
   const version = String(versionTable.getChildAt(0)?.get(0) ?? '');
 
+  /*
+   * DuckDB-WASM reads registered URLs one file at a time, so the first query over `hourly`
+   * (one file per day) would pay one round trip per partition in sequence. Instead, the first
+   * time a query mentions `hourly`, download all its partitions in parallel and hand DuckDB the
+   * bytes under the same names. The views and the SQL stay exactly the same.
+   */
+  let hourlyReady: Promise<void> | undefined;
+  const warmHourly = () =>
+    (hourlyReady ??= Promise.all(
+      manifest.datasets.hourly.map(async (p) => {
+        const res = await fetch(new URL(p.path, DATA_URL));
+        if (!res.ok) throw new Error(`GET ${p.path}: HTTP ${res.status}`);
+        await db.registerFileBuffer(p.path, new Uint8Array(await res.arrayBuffer()));
+      }),
+    ).then(
+      () => undefined,
+      (err: unknown) => {
+        hourlyReady = undefined; // let the next query retry
+        throw err;
+      },
+    ));
+
   // Queries run one at a time on a single connection; chain them so callers never interleave.
   let queue: Promise<unknown> = Promise.resolve();
   const query = <T = Row>(sql: string): Promise<QueryResult<T>> => {
     const run = queue.then(async () => {
       const t0 = performance.now();
+      if (/\bhourly\b/i.test(sql)) await warmHourly();
       const table = await conn.query(sql);
       const ms = performance.now() - t0;
       const columns = table.schema.fields.map((f) => f.name);
