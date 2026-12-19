@@ -2,6 +2,7 @@
 
 [![ci](https://github.com/RodrigoGomesDev/clima-capitais/actions/workflows/ci.yml/badge.svg)](https://github.com/RodrigoGomesDev/clima-capitais/actions/workflows/ci.yml)
 [![daily](https://github.com/RodrigoGomesDev/clima-capitais/actions/workflows/daily.yml/badge.svg)](https://github.com/RodrigoGomesDev/clima-capitais/actions/workflows/daily.yml)
+[![data](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FRodrigoGomesDev%2Fclima-capitais%2Fmain%2Fdata%2Fmarts%2Fbadge.json)](data/quality)
 
 A small, complete data pipeline for daily **weather and air quality in Brazil's 27 state capitals**.
 Every morning a scheduled GitHub Actions run fetches the previous day from
@@ -55,6 +56,7 @@ data/
 ├── marts/anomalies.parquet                  every metric scored against its 30-day baseline
 ├── marts/rankings.parquet                   daily rankings (most polluted, hottest, …)
 ├── marts/latest.json, quality_history.json  small JSON for the page header and quality panel
+├── marts/badge.json                         shields.io endpoint for the README "data" badge
 └── manifest.json                            list of partitions with row counts and SHA-256
 ```
 
@@ -189,6 +191,11 @@ This repository is updated by a schedule, and the commits say so:
   scheduled workflow, not by hand**: the author is set to Rodrigo Gomes (the owner of the
   pipeline) and the committer is `github-actions[bot]`, so GitHub shows both. If nothing changed,
   there is no commit.
+- The **data** badge at the top is read by shields.io from `data/marts/badge.json`, which every run
+  rebuilds from the newest quality report: the day it covers and how many checks passed (yellow with
+  warnings, red if that day failed). Because a failing run commits nothing, the badge on `main`
+  never turns red: a broken pipeline shows up as a date that stops moving, next to a red
+  `daily` badge.
 - [`pages.yml`](.github/workflows/pages.yml) rebuilds the dashboard after each successful daily run.
   [`ci.yml`](.github/workflows/ci.yml) runs lint, typecheck, tests and the build on every code change.
 
