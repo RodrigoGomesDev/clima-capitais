@@ -49,7 +49,7 @@ export function App() {
       <header className="masthead">
         <div className="masthead-top">
           <span>Daily bulletin</span>
-          <span>{latest ? longDate(latest.date) : '…'}</span>
+          <span>{latest ? `Data for ${longDate(latest.date)}` : '…'}</span>
           <span className={`engine${lake ? ' is-ready' : ''}`} role="status">{fatal ? 'Error' : status}</span>
         </div>
         <h1>Clima nas Capitais</h1>

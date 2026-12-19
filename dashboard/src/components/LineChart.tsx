@@ -131,15 +131,15 @@ export function LineChart({ rows, x, series, band, unit, height = 220, guide, ar
           ) : null,
         )}
         {band && <path d={bandPath} fill={band.color} opacity={0.28} />}
-        {guide && (
-          <g>
-            <line className="guide" x1={M.left} x2={width - M.right} y1={sy(guide.value)} y2={sy(guide.value)} />
-            <text className="axis guide-label" x={M.left + 4} y={sy(guide.value) - 4}>{guide.label}</text>
-          </g>
-        )}
+        {guide && <line className="guide" x1={M.left} x2={width - M.right} y1={sy(guide.value)} y2={sy(guide.value)} />}
         {series.map((s) => (
           <path key={s.key} d={path(s.key)} fill="none" stroke={s.color} strokeWidth={s.width ?? 2} strokeLinejoin="round" strokeLinecap="round" />
         ))}
+        {guide && (
+          <text className="axis guide-label" x={M.left + 4} y={sy(guide.value) - 4}>
+            {guide.label}
+          </text>
+        )}
         {hover !== null && hovered && (
           <g>
             <line className="crosshair" x1={tipLeft} x2={tipLeft} y1={M.top} y2={M.top + innerH} />
