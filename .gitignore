@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.run/
+*.tmp
+dashboard/public/data/
+.DS_Store

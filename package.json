@@ -1,0 +1,30 @@
+{
+  "name": "clima-capitais",
+  "version": "0.1.0",
+  "description": "Daily weather and air-quality pipeline for the 27 Brazilian state capitals: Open-Meteo to Hive-partitioned Parquet with DuckDB, queried in the browser with DuckDB-WASM.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Rodrigo Gomes",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RodrigoGomesDev/clima-capitais.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "^1.4.5-r.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
