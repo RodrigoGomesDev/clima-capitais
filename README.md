@@ -33,7 +33,7 @@ behind every panel and letting you run your own.
                               git commit "data: snapshot DATE (N rows, M checks passed)"  ──▶  pages.yml
                                                                                                     │
                                                                                                     ▼
-                                         GitHub Pages: React + DuckDB-WASM ── HTTP range requests ──▶ Parquet
+                                         GitHub Pages: React + DuckDB-WASM ── HTTP (parallel GETs) ──▶ Parquet
 ```
 
 | Layer | Where | What it does |
