@@ -11,44 +11,60 @@ export function rng(seed: number): () => number {
   };
 }
 
-const hoursOf = (dates: string[]) => dates.flatMap((d) => Array.from({ length: 24 }, (_, h) => `${d}T${String(h).padStart(2, '0')}:00`));
+const r1 = (x: number) => Math.round(x * 10) / 10;
+const hoursOf = (date: string) => Array.from({ length: 24 }, (_, h) => `${date}T${String(h).padStart(2, '0')}:00`);
+
+/** Values depend only on (seed, city, date), so a one-day request returns the same numbers as a range. */
+const dayRng = (seed: number, city: City, date: string, salt: number) =>
+  rng(seed * 7919 + city.ibgeCode + Number(date.replaceAll('-', '')) * 31 + salt);
 
 /** A realistic Open-Meteo forecast payload for `city` over [from, to]. */
 export function weatherPayload(city: City, from: string, to: string, seed = 1) {
-  const r = rng(seed + city.ibgeCode);
   const dates = dateRange(from, to);
-  const time = hoursOf(dates);
-  const temperature = time.map((_, i) => Math.round((22 + 6 * Math.sin(((i % 24) - 9) / 24 * 2 * Math.PI) + r() * 2) * 10) / 10);
-  const hourly: Record<string, unknown[]> = { time };
-  for (const key of Object.keys(WEATHER_HOURLY)) hourly[key] = time.map(() => Math.round(r() * 300) / 10);
-  hourly.temperature_2m = temperature;
-  hourly.apparent_temperature = temperature.map((t) => Math.round((t + 1.5) * 10) / 10);
-  hourly.relative_humidity_2m = time.map(() => Math.round(50 + r() * 50));
-  hourly.cloud_cover = time.map(() => Math.round(r() * 100));
-  hourly.weather_code = time.map(() => [0, 1, 2, 3, 61, 95][Math.floor(r() * 6)]);
-
+  const hourly: Record<string, unknown[]> = { time: dates.flatMap(hoursOf) };
+  for (const key of Object.keys(WEATHER_HOURLY)) hourly[key] = [];
   const daily: Record<string, unknown[]> = { time: dates };
-  for (const key of Object.keys(WEATHER_DAILY)) daily[key] = dates.map(() => 0);
-  dates.forEach((_, d) => {
-    const day = temperature.slice(d * 24, d * 24 + 24);
-    (daily.temperature_2m_max as number[])[d] = Math.max(...day);
-    (daily.temperature_2m_min as number[])[d] = Math.min(...day);
-    (daily.temperature_2m_mean as number[])[d] = Math.round((day.reduce((a, b) => a + b, 0) / 24) * 10) / 10;
-    (daily.precipitation_sum as number[])[d] = Math.round(r() * 200) / 10;
-    (daily.wind_speed_10m_max as number[])[d] = Math.round(r() * 300) / 10;
-    (daily.weather_code as number[])[d] = 3;
-  });
+  for (const key of Object.keys(WEATHER_DAILY)) daily[key] = [];
+  const push = (block: Record<string, unknown[]>, key: string, v: unknown) => block[key]?.push(v);
+
+  for (const date of dates) {
+    const r = dayRng(seed, city, date, 1);
+    const temps = Array.from({ length: 24 }, (_, h) => r1(22 + 6 * Math.sin(((h - 9) / 24) * 2 * Math.PI) + r() * 2));
+    for (const [h, t] of temps.entries()) {
+      push(hourly, 'temperature_2m', t);
+      push(hourly, 'apparent_temperature', r1(t + 1.5));
+      push(hourly, 'relative_humidity_2m', Math.round(50 + r() * 50));
+      push(hourly, 'precipitation', h % 6 === 0 ? r1(r() * 3) : 0);
+      push(hourly, 'wind_speed_10m', r1(r() * 30));
+      push(hourly, 'cloud_cover', Math.round(r() * 100));
+      push(hourly, 'weather_code', [0, 1, 2, 3, 61, 95][Math.floor(r() * 6)]);
+    }
+    push(daily, 'temperature_2m_max', Math.max(...temps));
+    push(daily, 'temperature_2m_min', Math.min(...temps));
+    push(daily, 'temperature_2m_mean', r1(temps.reduce((a, b) => a + b, 0) / 24));
+    push(daily, 'precipitation_sum', r1(r() * 20));
+    push(daily, 'wind_speed_10m_max', r1(r() * 30));
+    push(daily, 'weather_code', 3);
+  }
 
   return { latitude: city.latitude, longitude: city.longitude, utc_offset_seconds: -10800, timezone: city.timezone, hourly, daily };
 }
 
 export function airPayload(city: City, from: string, to: string, seed = 1) {
-  const r = rng(seed * 7 + city.ibgeCode);
-  const time = hoursOf(dateRange(from, to));
-  const hourly: Record<string, unknown[]> = { time };
-  for (const key of Object.keys(AIR_HOURLY)) hourly[key] = time.map(() => Math.round(r() * 400) / 10);
-  hourly.us_aqi = time.map(() => Math.round(20 + r() * 60));
-  hourly.european_aqi = time.map(() => Math.round(10 + r() * 50));
+  const dates = dateRange(from, to);
+  const hourly: Record<string, unknown[]> = { time: dates.flatMap(hoursOf) };
+  for (const key of Object.keys(AIR_HOURLY)) hourly[key] = [];
+  for (const date of dates) {
+    const r = dayRng(seed, city, date, 2);
+    for (let h = 0; h < 24; h++) {
+      hourly.pm2_5?.push(r1(5 + r() * 30));
+      hourly.pm10?.push(r1(8 + r() * 40));
+      hourly.ozone?.push(r1(r() * 120));
+      hourly.nitrogen_dioxide?.push(r1(r() * 40));
+      hourly.european_aqi?.push(Math.round(10 + r() * 50));
+      hourly.us_aqi?.push(Math.round(20 + r() * 60));
+    }
+  }
   return { latitude: city.latitude, longitude: city.longitude, utc_offset_seconds: -10800, timezone: city.timezone, hourly };
 }
 
