@@ -26,5 +26,13 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "daily": "tsx src/cli.ts daily",
+    "backfill": "tsx src/cli.ts backfill",
+    "transform": "tsx src/cli.ts transform",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json"
   }
 }
