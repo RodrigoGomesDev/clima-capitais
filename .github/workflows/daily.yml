@@ -1,0 +1,58 @@
+name: daily
+
+# Runs at 09:17 UTC = 06:17 in São Paulo (UTC-3, no DST since 2019): late enough that the
+# previous local day is complete in every capital, including Rio Branco (UTC-5).
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Day to (re)load, YYYY-MM-DD. Empty = previous full day in America/Sao_Paulo.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Extract, validate, load, transform
+        id: pipeline
+        env:
+          DATE: ${{ inputs.date }}
+        run: |
+          if [ -n "$DATE" ]; then npm run daily -- --date "$DATE"; else npm run daily; fi
+
+      - name: Commit the snapshot if the data changed
+        env:
+          LABEL: ${{ steps.pipeline.outputs.label }}
+          ROWS: ${{ steps.pipeline.outputs.rows }}
+          CHECKS: ${{ steps.pipeline.outputs.checks_passed }}
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "No data changes for $LABEL; nothing to commit." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit --author='Rodrigo Gomes <rodrigogomessims@gmail.com>' \
+              -m "data: snapshot $LABEL ($ROWS rows, $CHECKS checks passed)"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main
+          echo "Committed $(git rev-parse --short HEAD): data: snapshot $LABEL" | tee -a "$GITHUB_STEP_SUMMARY"
