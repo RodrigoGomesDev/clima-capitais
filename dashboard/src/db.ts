@@ -32,6 +32,9 @@ export async function openLake(manifest: Manifest): Promise<Lake> {
   const worker = new Worker(ehWorker);
   const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
   await db.instantiate(ehWasm);
+  // Every file in the lake is small (tens of KB), so one plain GET per file is much faster than
+  // DuckDB's default HEAD + several range requests, especially for queries that touch all days.
+  await db.open({ filesystem: { reliableHeadRequests: true, forceFullHTTPReads: true } });
   const conn = await db.connect();
 
   const files = [
