@@ -116,8 +116,8 @@ describe('validateDay', () => {
   it('renders a job summary with failing checks first', () => {
     const r = validateDay(input((h) => (h[3]!.temperature_c = 57.2)));
     const md = renderSummary([r.report]);
-    expect(md).toMatch(/^## ❌ Data quality failed for 1 of 1 day/);
-    const lines = md.split('\n').filter((l) => l.startsWith('| ❌') || l.startsWith('| ✅'));
+    expect(md).toMatch(/^## Data quality FAILED for 1 of 1 day/);
+    const lines = md.split('\n').filter((l) => l.startsWith('| FAIL') || l.startsWith('| PASS'));
     expect(lines[0]).toContain('range.temperature');
     expect(md).toContain('temperature_c=57.2');
   });
