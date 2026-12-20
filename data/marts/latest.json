@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "history": {
     "first": "2026-11-04",
-    "days": 45
+    "days": 46
   },
   "national": {
     "capitals": 27,
-    "pm2_5_mean": 10.1,
-    "us_aqi_max": 105,
-    "temp_max_c": 38.6,
-    "temp_min_c": 17,
-    "precipitation_total_mm": 112
+    "pm2_5_mean": 11.3,
+    "us_aqi_max": 82,
+    "temp_max_c": 37.7,
+    "temp_min_c": 18.8,
+    "precipitation_total_mm": 125.2
   },
   "rankings": {
     "coldest": [
@@ -18,62 +18,62 @@
         "rank": 1,
         "uf": "PR",
         "city": "Curitiba",
-        "value": 17
+        "value": 18.8
       },
       {
         "rank": 2,
-        "uf": "SP",
-        "city": "São Paulo",
-        "value": 17.6
+        "uf": "DF",
+        "city": "Brasília",
+        "value": 19.7
       },
       {
         "rank": 3,
-        "uf": "DF",
-        "city": "Brasília",
-        "value": 19.6
+        "uf": "GO",
+        "city": "Goiânia",
+        "value": 20.2
       },
       {
         "rank": 4,
-        "uf": "RS",
-        "city": "Porto Alegre",
-        "value": 19.8
+        "uf": "MS",
+        "city": "Campo Grande",
+        "value": 20.3
       },
       {
         "rank": 5,
-        "uf": "MG",
-        "city": "Belo Horizonte",
+        "uf": "SP",
+        "city": "São Paulo",
         "value": 20.6
       }
     ],
     "highest_us_aqi": [
       {
         "rank": 1,
-        "uf": "SP",
-        "city": "São Paulo",
-        "value": 105
+        "uf": "MG",
+        "city": "Belo Horizonte",
+        "value": 82
       },
       {
         "rank": 2,
-        "uf": "RS",
-        "city": "Porto Alegre",
-        "value": 103
+        "uf": "RJ",
+        "city": "Rio de Janeiro",
+        "value": 82
       },
       {
         "rank": 3,
-        "uf": "ES",
-        "city": "Vitória",
-        "value": 78
-      },
-      {
-        "rank": 4,
         "uf": "AM",
         "city": "Manaus",
         "value": 75
       },
       {
+        "rank": 4,
+        "uf": "RO",
+        "city": "Porto Velho",
+        "value": 70
+      },
+      {
         "rank": 5,
-        "uf": "RJ",
-        "city": "Rio de Janeiro",
+        "uf": "SP",
+        "city": "São Paulo",
         "value": 68
       }
     ],
@@ -82,31 +82,31 @@
         "rank": 1,
         "uf": "PI",
         "city": "Teresina",
-        "value": 38.6
+        "value": 37.7
       },
       {
         "rank": 2,
-        "uf": "RR",
-        "city": "Boa Vista",
-        "value": 34.8
+        "uf": "MT",
+        "city": "Cuiabá",
+        "value": 36.6
       },
       {
         "rank": 3,
-        "uf": "RS",
-        "city": "Porto Alegre",
-        "value": 33.9
+        "uf": "RR",
+        "city": "Boa Vista",
+        "value": 35.6
       },
       {
         "rank": 4,
-        "uf": "MA",
-        "city": "São Luís",
-        "value": 33.2
+        "uf": "AC",
+        "city": "Rio Branco",
+        "value": 34
       },
       {
         "rank": 5,
-        "uf": "AC",
-        "city": "Rio Branco",
-        "value": 32.8
+        "uf": "PA",
+        "city": "Belém",
+        "value": 33.9
       }
     ],
     "most_polluted_pm2_5": [
@@ -114,206 +114,126 @@
         "rank": 1,
         "uf": "AM",
         "city": "Manaus",
-        "value": 22.1
+        "value": 20.8
       },
       {
         "rank": 2,
-        "uf": "SP",
-        "city": "São Paulo",
-        "value": 18.5
+        "uf": "RO",
+        "city": "Porto Velho",
+        "value": 17.5
       },
       {
         "rank": 3,
-        "uf": "MG",
-        "city": "Belo Horizonte",
-        "value": 13.2
+        "uf": "RJ",
+        "city": "Rio de Janeiro",
+        "value": 16.6
       },
       {
         "rank": 4,
-        "uf": "RO",
-        "city": "Porto Velho",
-        "value": 12.9
+        "uf": "MG",
+        "city": "Belo Horizonte",
+        "value": 16.3
       },
       {
         "rank": 5,
-        "uf": "RJ",
-        "city": "Rio de Janeiro",
-        "value": 12.7
+        "uf": "PI",
+        "city": "Teresina",
+        "value": 15.1
       }
     ],
     "wettest": [
       {
         "rank": 1,
-        "uf": "PA",
-        "city": "Belém",
-        "value": 14.5
+        "uf": "SC",
+        "city": "Florianópolis",
+        "value": 17.7
       },
       {
         "rank": 2,
-        "uf": "MG",
-        "city": "Belo Horizonte",
-        "value": 10.6
+        "uf": "RS",
+        "city": "Porto Alegre",
+        "value": 17.1
       },
       {
         "rank": 3,
-        "uf": "PR",
-        "city": "Curitiba",
-        "value": 9.5
+        "uf": "RO",
+        "city": "Porto Velho",
+        "value": 13.3
       },
       {
         "rank": 4,
-        "uf": "TO",
-        "city": "Palmas",
-        "value": 9.5
+        "uf": "PR",
+        "city": "Curitiba",
+        "value": 13.1
       },
       {
         "rank": 5,
-        "uf": "SP",
-        "city": "São Paulo",
-        "value": 8.2
+        "uf": "AM",
+        "city": "Manaus",
+        "value": 12
       }
     ]
   },
   "anomalies": [
     {
+      "uf": "TO",
+      "city": "Palmas",
+      "metric": "temp_min_c",
+      "value": 22.6,
+      "baseline_mean": 24.24,
+      "baseline_std": 0.52,
+      "baseline_days": 30,
+      "z_score": -3.15
+    },
+    {
+      "uf": "MG",
+      "city": "Belo Horizonte",
+      "metric": "pm2_5_mean",
+      "value": 16.3,
+      "baseline_mean": 8.45,
+      "baseline_std": 2.86,
+      "baseline_days": 30,
+      "z_score": 2.74
+    },
+    {
+      "uf": "AP",
+      "city": "Macapá",
+      "metric": "pm2_5_mean",
+      "value": 11.3,
+      "baseline_mean": 7.26,
+      "baseline_std": 1.55,
+      "baseline_days": 30,
+      "z_score": 2.6
+    },
+    {
       "uf": "BA",
       "city": "Salvador",
       "metric": "us_aqi_max",
-      "value": 41,
-      "baseline_mean": 54.73,
-      "baseline_std": 3.69,
+      "value": 43,
+      "baseline_mean": 54.37,
+      "baseline_std": 4.44,
       "baseline_days": 30,
-      "z_score": -3.73
+      "z_score": -2.56
     },
     {
-      "uf": "AL",
-      "city": "Maceió",
+      "uf": "AP",
+      "city": "Macapá",
       "metric": "us_aqi_max",
-      "value": 44,
-      "baseline_mean": 55.97,
-      "baseline_std": 3.23,
+      "value": 60,
+      "baseline_mean": 43.6,
+      "baseline_std": 7.5,
       "baseline_days": 30,
-      "z_score": -3.7
+      "z_score": 2.19
     },
     {
       "uf": "RS",
       "city": "Porto Alegre",
-      "metric": "us_aqi_max",
-      "value": 103,
-      "baseline_mean": 58.47,
-      "baseline_std": 13.74,
-      "baseline_days": 30,
-      "z_score": 3.24
-    },
-    {
-      "uf": "MA",
-      "city": "São Luís",
       "metric": "pm2_5_mean",
-      "value": 12.3,
-      "baseline_mean": 7.35,
-      "baseline_std": 1.59,
+      "value": 5.1,
+      "baseline_mean": 9.55,
+      "baseline_std": 2.1,
       "baseline_days": 30,
-      "z_score": 3.11
-    },
-    {
-      "uf": "DF",
-      "city": "Brasília",
-      "metric": "temp_max_c",
-      "value": 23.2,
-      "baseline_mean": 28.07,
-      "baseline_std": 1.57,
-      "baseline_days": 30,
-      "z_score": -3.09
-    },
-    {
-      "uf": "SE",
-      "city": "Aracaju",
-      "metric": "us_aqi_max",
-      "value": 38,
-      "baseline_mean": 50.97,
-      "baseline_std": 4.41,
-      "baseline_days": 30,
-      "z_score": -2.94
-    },
-    {
-      "uf": "PB",
-      "city": "João Pessoa",
-      "metric": "us_aqi_max",
-      "value": 38,
-      "baseline_mean": 51.23,
-      "baseline_std": 4.59,
-      "baseline_days": 30,
-      "z_score": -2.88
-    },
-    {
-      "uf": "RN",
-      "city": "Natal",
-      "metric": "o3_max",
-      "value": 41,
-      "baseline_mean": 55.57,
-      "baseline_std": 5.42,
-      "baseline_days": 30,
-      "z_score": -2.69
-    },
-    {
-      "uf": "AL",
-      "city": "Maceió",
-      "metric": "o3_max",
-      "value": 37,
-      "baseline_mean": 53.63,
-      "baseline_std": 6.95,
-      "baseline_days": 30,
-      "z_score": -2.39
-    },
-    {
-      "uf": "CE",
-      "city": "Fortaleza",
-      "metric": "temp_min_c",
-      "value": 26.3,
-      "baseline_mean": 27,
-      "baseline_std": 0.3,
-      "baseline_days": 30,
-      "z_score": -2.32
-    },
-    {
-      "uf": "PE",
-      "city": "Recife",
-      "metric": "us_aqi_max",
-      "value": 40,
-      "baseline_mean": 51.5,
-      "baseline_std": 5,
-      "baseline_days": 30,
-      "z_score": -2.3
-    },
-    {
-      "uf": "RS",
-      "city": "Porto Alegre",
-      "metric": "o3_max",
-      "value": 152,
-      "baseline_mean": 98.4,
-      "baseline_std": 23.84,
-      "baseline_days": 30,
-      "z_score": 2.25
-    },
-    {
-      "uf": "RN",
-      "city": "Natal",
-      "metric": "us_aqi_max",
-      "value": 45,
-      "baseline_mean": 51.93,
-      "baseline_std": 3.19,
-      "baseline_days": 30,
-      "z_score": -2.17
-    },
-    {
-      "uf": "RS",
-      "city": "Porto Alegre",
-      "metric": "temp_max_c",
-      "value": 33.9,
-      "baseline_mean": 28.35,
-      "baseline_std": 2.69,
-      "baseline_days": 30,
-      "z_score": 2.07
+      "z_score": -2.12
     }
   ]
 }
