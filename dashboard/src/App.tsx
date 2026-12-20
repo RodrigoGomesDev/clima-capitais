@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { Anomalies } from './components/Anomalies';
 import { AqiMap } from './components/AqiMap';
 import { CityPanel } from './components/CityPanel';
+import { FreshnessLine } from './components/FreshnessLine';
 import { Quality } from './components/Quality';
 import { Rankings } from './components/Rankings';
 import { SqlConsole } from './components/SqlConsole';
 import { fetchJson, openLake, type Lake } from './db';
-import { fmt, longDate, shortDate } from './scales';
-import type { Latest, Manifest, QualityRun } from './types';
+import { fmt, shortDate } from './scales';
+import type { Badge, Latest, Manifest, QualityRun } from './types';
 
 const REPO = 'https://github.com/RodrigoGomesDev/clima-capitais';
 
@@ -15,6 +16,7 @@ export function App() {
   const [manifest, setManifest] = useState<Manifest>();
   const [latest, setLatest] = useState<Latest>();
   const [quality, setQuality] = useState<QualityRun[]>();
+  const [badge, setBadge] = useState<Badge>();
   const [lake, setLake] = useState<Lake>();
   const [status, setStatus] = useState('Loading manifest…');
   const [fatal, setFatal] = useState<string>();
@@ -28,6 +30,8 @@ export function App() {
       setManifest(m);
       void fetchJson<Latest>('marts/latest.json').then((l) => !cancelled && setLatest(l));
       void fetchJson<QualityRun[]>('marts/quality_history.json').then((q) => !cancelled && setQuality(q));
+      // Optional: without it the masthead still shows the date and the delay, only not the checks.
+      fetchJson<Badge>('marts/badge.json').then((b) => !cancelled && setBadge(b), () => undefined);
       setStatus('Starting DuckDB-WASM…');
       const t0 = performance.now();
       const l = await openLake(m);
@@ -49,7 +53,7 @@ export function App() {
       <header className="masthead">
         <div className="masthead-top">
           <span>Daily bulletin</span>
-          <span>{latest ? `Data for ${longDate(latest.date)}` : '…'}</span>
+          {manifest?.latest_date ? <FreshnessLine latest={manifest.latest_date} badge={badge} /> : <span>…</span>}
           <span className={`engine${lake ? ' is-ready' : ''}`} role="status">{fatal ? 'Error' : status}</span>
         </div>
         <h1>Clima nas Capitais</h1>

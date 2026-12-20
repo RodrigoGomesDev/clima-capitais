@@ -64,3 +64,11 @@ export interface QueryResult<T = Row> {
   columns: string[];
   ms: number;
 }
+
+/** `marts/badge.json`: the shields.io endpoint JSON behind the README "data" badge. */
+export interface Badge {
+  schemaVersion: 1;
+  label: string;
+  message: string;
+  color: 'brightgreen' | 'yellow' | 'red' | 'lightgrey';
+}
