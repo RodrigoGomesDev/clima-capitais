@@ -46,6 +46,11 @@ small, .small { font-size: 12px; }
 }
 .engine::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #c9a227; margin-right: 6px; vertical-align: 1px; }
 .engine.is-ready::before { background: var(--good); }
+.freshness::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--rule); margin-right: 6px; vertical-align: 1px; }
+.freshness-ok::before { background: var(--good); }
+.freshness-warn::before { background: #c9a227; }
+.freshness-bad::before, .freshness-late::before { background: var(--bad); }
+.freshness-late a { color: var(--bad); font-weight: 600; }
 .masthead h1 {
   font: 600 clamp(40px, 8vw, 84px)/0.95 var(--serif); letter-spacing: -0.02em;
   margin: 18px 0 10px; font-variation-settings: 'opsz' 72;
