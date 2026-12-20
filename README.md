@@ -56,7 +56,7 @@ data/
 ├── marts/anomalies.parquet                  every metric scored against its 30-day baseline
 ├── marts/rankings.parquet                   daily rankings (most polluted, hottest, …)
 ├── marts/latest.json, quality_history.json  small JSON for the page header and quality panel
-├── marts/badge.json                         shields.io endpoint for the README "data" badge
+├── marts/badge.json                         shields.io endpoint for the README "data" badge and the page masthead
 └── manifest.json                            list of partitions with row counts and SHA-256
 ```
 
@@ -196,6 +196,10 @@ This repository is updated by a schedule, and the commits say so:
   warnings, red if that day failed). Because a failing run commits nothing, the badge on `main`
   never turns red: a broken pipeline shows up as a date that stops moving, next to a red
   `daily` badge.
+- The dashboard masthead reads the same `badge.json` and also compares the newest day with the day
+  the lake should hold by now (yesterday in São Paulo, from 12:00 UTC on, which leaves room for a
+  late scheduled run). When runs are missing it says how many days behind the data is and links to
+  the workflow runs, so a stalled pipeline is visible on the page too, not only in the README.
 - [`pages.yml`](.github/workflows/pages.yml) rebuilds the dashboard after each successful daily run.
   [`ci.yml`](.github/workflows/ci.yml) runs lint, typecheck, tests and the build on every code change.
 
