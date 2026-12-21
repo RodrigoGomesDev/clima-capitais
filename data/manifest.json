@@ -9,7 +9,7 @@
       "Air Quality API (CAMS)"
     ]
   },
-  "latest_date": "2026-12-19",
+  "latest_date": "2026-12-20",
   "cities": [
     {
       "uf": "AC",
@@ -578,6 +578,13 @@
         "rows": 648,
         "bytes": 17499,
         "sha256": "26bc6ac4c291195ba788f431058b2bf7582d8fe7fe7a3b6a1060921ac13fae7f"
+      },
+      {
+        "date": "2026-12-20",
+        "path": "hourly/date=2026-12-20/part.parquet",
+        "rows": 648,
+        "bytes": 17381,
+        "sha256": "c37258908ff8fd55749a1066ee36d6097bc007e2299ad5b491b59cd40bbad801"
       }
     ],
     "daily": [
@@ -902,6 +909,13 @@
         "rows": 27,
         "bytes": 4607,
         "sha256": "8bf411d250855689c98c4638d386888847f6e1871e4864bea3b41acc7465839a"
+      },
+      {
+        "date": "2026-12-20",
+        "path": "daily/date=2026-12-20/part.parquet",
+        "rows": 27,
+        "bytes": 4613,
+        "sha256": "0b0063e62d200c7d8f1b8b208c9d0c3826f6f6e97bd3bd809a549b9a32569988"
       }
     ]
   },
