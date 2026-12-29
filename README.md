@@ -62,7 +62,8 @@ data/
 
 A "day" is the **local calendar day of each capital** (Rio Branco is UTC-5, Manaus UTC-4, most of
 the coast UTC-3), so daily maxima and minima mean what you expect. The run targets the previous full
-day in `America/Sao_Paulo`; at 06:17 there, that day has ended everywhere in Brazil.
+day; the 06:17 São Paulo schedule is late enough for it to have ended in every capital, and a manual
+run made too early for the western capitals fails its freshness check.
 
 **Hourly** columns: `schema_version, uf, city, ibge_code, time_local, hour, utc_offset_seconds,
 temperature_c, relative_humidity_pct, apparent_temperature_c, precipitation_mm, wind_speed_kmh,
@@ -101,8 +102,8 @@ workflow never commits it.
 | range | `range.pollutants` | PM2.5, PM10, O₃, NO₂ non-negative and below a sanity cap |
 | range | `range.aqi` | European and US AQI within 0..500 |
 | uniqueness | `uniqueness.hourly`, `uniqueness.daily` | no duplicate `(uf, time_local)` / `uf` |
-| consistency | `consistency.daily_vs_hourly` | API daily max/min agree with the hourly series (±1.5 °C), max ≥ min |
-| freshness | `freshness.complete_day` | the target day is over in São Paulo (never today or the future) |
+| consistency | `consistency.daily_vs_hourly` | API daily max/min are not inside the hourly range (beyond rounding) nor more than 4 °C outside it, max ≥ min |
+| freshness | `freshness.complete_day` | the target day is over in every capital, including Rio Branco (UTC-5) |
 | freshness | `freshness.last_hour` | every capital has temperature and US AQI at 23:00 |
 
 Failing checks list a few offending values (`AC 2026-12-05T03:00 temperature_c=57.2`), so a red run is
@@ -184,7 +185,10 @@ This repository is updated by a schedule, and the commits say so:
 
 - [`.github/workflows/daily.yml`](.github/workflows/daily.yml) runs every day at 09:17 UTC
   (06:17 in São Paulo) and on manual dispatch (optionally for a given `date`).
-- It runs `npm run daily`. If any quality check fails, the job fails, the summary shows which checks
+- It runs `npm run daily`. Besides the previous day, the run loads any earlier day a skipped or
+  failed run left out of the lake (as far back as the source serves). Only the target day can fail
+  the run; an older day that still does not pass is reported and stays out.
+- If any quality check of the target day fails, the job fails, the summary shows which checks
   and values, and **nothing is committed**.
 - If the data changed, it commits `data/` with the message
   `data: snapshot YYYY-MM-DD (N rows, M checks passed)`. **These data commits are made by the
@@ -197,8 +201,8 @@ This repository is updated by a schedule, and the commits say so:
   never turns red: a broken pipeline shows up as a date that stops moving, next to a red
   `daily` badge.
 - The dashboard masthead reads the same `badge.json` and also compares the newest day with the day
-  the lake should hold by now (yesterday in São Paulo, from 12:00 UTC on, which leaves room for a
-  late scheduled run). When runs are missing it says how many days behind the data is and links to
+  the lake should hold by now (the previous day, from 22:00 UTC on: GitHub queues scheduled runs for
+  hours). When runs are missing it says how many days behind the data is and links to
   the workflow runs, so a stalled pipeline is visible on the page too, not only in the README.
 - [`pages.yml`](.github/workflows/pages.yml) rebuilds the dashboard after each successful daily run.
   [`ci.yml`](.github/workflows/ci.yml) runs lint, typecheck, tests and the build on every code change.

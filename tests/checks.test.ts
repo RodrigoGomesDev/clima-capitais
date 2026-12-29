@@ -101,6 +101,23 @@ describe('validateDay', () => {
     expect(statusOf(r, 'consistency.daily_vs_hourly')).toBe('fail');
   });
 
+  it('accepts daily extremes beyond the hourly samples, as the source reports them', () => {
+    // Real source day: daily max 25.1 against an hourly max of 23.4.
+    const r = validateDay(input((h, d) => {
+      const temps = h.filter((x) => x.uf === d[0]!.uf).map((x) => x.temperature_c!);
+      d[0]!.temp_max_c = Math.max(...temps) + 1.7;
+      d[0]!.temp_min_c = Math.min(...temps) - 2.2;
+    }));
+    expect(statusOf(r, 'consistency.daily_vs_hourly')).toBe('pass');
+  });
+
+  it('fails a daily max below the hourly series', () => {
+    const r = validateDay(input((h, d) => {
+      d[0]!.temp_max_c = Math.max(...h.filter((x) => x.uf === d[0]!.uf).map((x) => x.temperature_c!)) - 1;
+    }));
+    expect(statusOf(r, 'consistency.daily_vs_hourly')).toBe('fail');
+  });
+
   it('fails the row contract and excludes the bad row', () => {
     const r = validateDay(input((h) => (h[0]!.wind_speed_kmh = null)));
     expect(statusOf(r, 'contract.rows')).toBe('fail');

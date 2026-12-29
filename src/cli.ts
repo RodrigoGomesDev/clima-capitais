@@ -1,11 +1,12 @@
 import { appendFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { CITIES } from './cities.js';
 import { OPEN_METEO, RUN_TIMEZONE } from './config.js';
-import { assertIsoDate, daysBetween, localDate, previousDay } from './dates.js';
+import { assertIsoDate, daysBetween, lastCompleteDay, localDate } from './dates.js';
 import { Lake } from './load/lake.js';
 import { writeManifest } from './manifest.js';
-import { runPipeline, type RunResult } from './pipeline.js';
+import { pendingDays, runPipeline, type RunResult } from './pipeline.js';
 import { transform } from './transform/run.js';
 import { renderSummary } from './validate/summary.js';
 
@@ -51,7 +52,7 @@ async function main(): Promise<number> {
   });
   const root = resolve(values.data);
   const now = new Date();
-  const yesterday = previousDay(now, RUN_TIMEZONE);
+  const yesterday = lastCompleteDay(now, CITIES.map((c) => c.timezone));
 
   if (command === 'transform') {
     const lake = await Lake.open(root);
@@ -83,9 +84,12 @@ async function main(): Promise<number> {
     return 2;
   }
 
-  const result = await runPipeline({ root, from, to, mode: command, now, log });
-  await report(result, from === to ? from : `${from}..${to}`);
-  if (!result.ok) log('run FAILED: at least one day did not pass its quality checks');
+  // A scheduled run (no --date) also retries the days earlier runs missed; only its target can fail it.
+  const catchUp = command === 'daily' && !values.date ? { dates: await pendingDays(root, to), required: to } : undefined;
+  if (catchUp) from = catchUp.dates[0] ?? to;
+  const result = await runPipeline({ root, from, to, mode: command, now, log, ...catchUp });
+  await report(result, command === 'daily' || from === to ? to : `${from}..${to}`);
+  if (!result.ok) log('run FAILED: a required day did not pass its quality checks');
   return result.ok ? 0 : 1;
 }
 

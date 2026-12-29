@@ -1,5 +1,5 @@
 import type { City } from '../cities.js';
-import { HOURS_PER_DAY, RUN_TIMEZONE, SCHEMA_VERSION } from '../config.js';
+import { HOURS_PER_DAY, SCHEMA_VERSION } from '../config.js';
 import { DailyRow, HourlyRow } from '../contracts.js';
 import type { DailyCandidate, HourlyCandidate } from '../normalize.js';
 import type { SourceIssue } from './parse.js';
@@ -32,7 +32,7 @@ export interface QualityReport {
 export interface ValidationInput {
   date: string;
   mode: 'daily' | 'backfill';
-  /** Last complete calendar day in the run timezone at the time of the run. */
+  /** Last calendar day that is over in every capital at the time of the run. */
   latestCompleteDate: string;
   cities: readonly City[];
   sourceIssues: readonly SourceIssue[];
@@ -69,8 +69,12 @@ export const RANGES = {
 
 /** A city may miss a few air-quality hours (warn) but not a quarter of the day (fail). */
 export const MIN_AIR_QUALITY_HOURS = 18;
-/** Daily max/min from the API must agree with the hourly series within this tolerance. */
-export const DAILY_HOURLY_TOLERANCE_C = 1.5;
+/**
+ * The API's daily max/min are taken over a finer series than the hourly samples, so they can be
+ * more extreme than any hour (up to 2.2 °C seen in source data), never less extreme beyond rounding.
+ */
+export const DAILY_BEYOND_HOURLY_C = 4;
+export const DAILY_WITHIN_HOURLY_C = 0.15;
 
 const MAX_EXAMPLES = 5;
 
@@ -235,10 +239,11 @@ export function validateDay(input: ValidationInput): ValidationResult {
     if (d.temp_max_c !== null && d.temp_min_c !== null && d.temp_max_c < d.temp_min_c) {
       consistency.push(`${d.uf}: temp_max ${d.temp_max_c} < temp_min ${d.temp_min_c}`);
     }
-    if (hours.length && d.temp_max_c !== null && Math.abs(d.temp_max_c - Math.max(...hours)) > DAILY_HOURLY_TOLERANCE_C) {
+    const agrees = (excess: number) => excess >= -DAILY_WITHIN_HOURLY_C && excess <= DAILY_BEYOND_HOURLY_C;
+    if (hours.length && d.temp_max_c !== null && !agrees(d.temp_max_c - Math.max(...hours))) {
       consistency.push(`${d.uf}: daily max ${d.temp_max_c} vs hourly max ${Math.max(...hours)}`);
     }
-    if (hours.length && d.temp_min_c !== null && Math.abs(d.temp_min_c - Math.min(...hours)) > DAILY_HOURLY_TOLERANCE_C) {
+    if (hours.length && d.temp_min_c !== null && !agrees(Math.min(...hours) - d.temp_min_c)) {
       consistency.push(`${d.uf}: daily min ${d.temp_min_c} vs hourly min ${Math.min(...hours)}`);
     }
   }
@@ -246,7 +251,7 @@ export function validateDay(input: ValidationInput): ValidationResult {
     make(
       'consistency.daily_vs_hourly',
       'consistency',
-      `Daily max/min temperatures agree with the hourly series (±${DAILY_HOURLY_TOLERANCE_C} °C)`,
+      `Daily max/min are not inside the hourly range, nor more than ${DAILY_BEYOND_HOURLY_C} °C beyond it`,
       consistency,
       'daily and hourly agree',
     ),
@@ -257,7 +262,7 @@ export function validateDay(input: ValidationInput): ValidationResult {
     make(
       'freshness.complete_day',
       'freshness',
-      `Target day is a complete day in ${RUN_TIMEZONE} (never today or the future)`,
+      'Target day is over in every capital (never today or the future)',
       date > input.latestCompleteDate ? [`${date} is not complete yet (latest complete day ${input.latestCompleteDate})`] : [],
       `${date} is complete`,
     ),

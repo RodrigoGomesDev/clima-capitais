@@ -34,6 +34,11 @@ export function previousDay(now: Date, timeZone: string): string {
   return addDays(localDate(now, timeZone), -1);
 }
 
+/** The last day that is over in every one of `timeZones` (the westernmost zone decides). */
+export function lastCompleteDay(now: Date, timeZones: readonly string[]): string {
+  return timeZones.map((tz) => previousDay(now, tz)).reduce((a, b) => (a < b ? a : b));
+}
+
 /** Inclusive list of dates from `from` to `to`. */
 export function dateRange(from: string, to: string): string[] {
   assertIsoDate(from, 'from');
