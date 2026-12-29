@@ -1,10 +1,10 @@
 import { DuckDBInstance, type DuckDBAppender, type DuckDBConnection } from '@duckdb/node-api';
 import { mkdir, stat } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { DAILY_COLUMNS, HOURLY_COLUMNS, type DailyRow, type HourlyRow } from '../contracts.js';
+import { DAILY_COLUMNS, HOURLY_COLUMNS, OBSERVED_COLUMNS, type DailyRow, type HourlyRow, type ObservedRow } from '../contracts.js';
 import { promote, type WriteStatus } from './files.js';
 
-export type Dataset = 'hourly' | 'daily';
+export type Dataset = 'hourly' | 'daily' | 'observed';
 
 export interface PartitionWrite {
   dataset: Dataset;
@@ -21,6 +21,7 @@ type ColumnSpec = readonly (readonly [string, string])[];
 const SPECS = {
   hourly: { columns: HOURLY_COLUMNS, order: 'uf, time_local' },
   daily: { columns: DAILY_COLUMNS, order: 'uf' },
+  observed: { columns: OBSERVED_COLUMNS, order: 'uf, time_local' },
 } as const satisfies Record<Dataset, { columns: ColumnSpec; order: string }>;
 
 /** Parquet writer settings. Fixed so the same rows always produce the same bytes. */
@@ -77,7 +78,8 @@ export class Lake {
 
   async writePartition(dataset: 'hourly', date: string, rows: readonly HourlyRow[]): Promise<PartitionWrite>;
   async writePartition(dataset: 'daily', date: string, rows: readonly DailyRow[]): Promise<PartitionWrite>;
-  async writePartition(dataset: Dataset, date: string, rows: readonly (HourlyRow | DailyRow)[]): Promise<PartitionWrite> {
+  async writePartition(dataset: 'observed', date: string, rows: readonly ObservedRow[]): Promise<PartitionWrite>;
+  async writePartition(dataset: Dataset, date: string, rows: readonly (HourlyRow | DailyRow | ObservedRow)[]): Promise<PartitionWrite> {
     if (rows.length === 0) throw new Error(`Refusing to write an empty ${dataset} partition for ${date}`);
     const wrong = rows.find((r) => r.date !== date);
     if (wrong) throw new Error(`Row for ${wrong.date} cannot go into partition date=${date}`);

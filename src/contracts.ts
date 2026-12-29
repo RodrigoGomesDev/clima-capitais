@@ -103,6 +103,33 @@ export const DailyRow = z.strictObject({
 });
 export type DailyRow = z.infer<typeof DailyRow>;
 
+/** Airport observations (METAR), versioned apart from the model rows. */
+export const OBSERVED_SCHEMA_VERSION = 1;
+
+export const ObservedRow = z.strictObject({
+  schema_version: z.literal(OBSERVED_SCHEMA_VERSION),
+  date: localDay,
+  uf,
+  station: z.string().regex(/^[A-Z]{4}$/),
+  time_local: localHour,
+  hour: z.number().int().min(0).max(23),
+  temperature_c: nullableNum,
+  dewpoint_c: nullableNum,
+  wind_speed_kmh: nullableNum,
+});
+export type ObservedRow = z.infer<typeof ObservedRow>;
+
+export const OBSERVED_COLUMNS = [
+  ['schema_version', 'SMALLINT'],
+  ['uf', 'VARCHAR'],
+  ['station', 'VARCHAR'],
+  ['time_local', 'TIMESTAMP'],
+  ['hour', 'TINYINT'],
+  ['temperature_c', 'DOUBLE'],
+  ['dewpoint_c', 'DOUBLE'],
+  ['wind_speed_kmh', 'DOUBLE'],
+] as const satisfies readonly (readonly [keyof ObservedRow, string])[];
+
 /** Column order and DuckDB types for the Parquet files. Order matters for byte-identical output. */
 export const HOURLY_COLUMNS = [
   ['schema_version', 'SMALLINT'],

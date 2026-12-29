@@ -10,6 +10,7 @@ export interface HttpOptions {
   maxDelayMs?: number;
   /** Injected for tests so retries do not actually wait. */
   sleep?: (ms: number) => Promise<void>;
+  userAgent?: string;
   /** Injected for tests to make jitter deterministic. */
   random?: () => number;
   onRetry?: (info: { url: string; attempt: number; delayMs: number; reason: string }) => void;
@@ -46,12 +47,22 @@ function retryAfterMs(res: Response): number | undefined {
   return Number.isNaN(at) ? undefined : Math.max(0, at - Date.now());
 }
 
+/** GET a JSON document; see `request`. */
+export function getJson(url: string, options: HttpOptions = {}): Promise<unknown> {
+  return request(url, 'application/json', (res) => res.json(), options);
+}
+
+/** GET a text document (CSV); see `request`. */
+export function getText(url: string, options: HttpOptions = {}): Promise<string> {
+  return request(url, 'text/plain', (res) => res.text(), options);
+}
+
 /**
- * GET a JSON document with a per-attempt timeout and retries on network errors,
+ * GET a document with a per-attempt timeout and retries on network errors,
  * timeouts, 429 and 5xx. Other 4xx responses fail immediately: retrying a bad
  * request only adds load to a free public API.
  */
-export async function getJson(url: string, options: HttpOptions = {}): Promise<unknown> {
+async function request<T>(url: string, accept: string, read: (res: Response) => Promise<T>, options: HttpOptions): Promise<T> {
   const fetchImpl = options.fetch ?? globalThis.fetch;
   const timeoutMs = options.timeoutMs ?? HTTP_DEFAULTS.timeoutMs;
   const maxAttempts = options.maxAttempts ?? HTTP_DEFAULTS.maxAttempts;
@@ -67,10 +78,10 @@ export async function getJson(url: string, options: HttpOptions = {}): Promise<u
     let delayHint: number | undefined;
     try {
       const res = await fetchImpl(url, {
-        headers: { accept: 'application/json', 'user-agent': HTTP_DEFAULTS.userAgent },
+        headers: { accept, 'user-agent': options.userAgent ?? HTTP_DEFAULTS.userAgent },
         signal: AbortSignal.timeout(timeoutMs),
       });
-      if (res.ok) return await res.json();
+      if (res.ok) return await read(res);
 
       lastStatus = res.status;
       const body = (await res.text().catch(() => '')).slice(0, 300);

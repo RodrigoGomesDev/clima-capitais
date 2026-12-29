@@ -38,6 +38,11 @@ jobs:
         run: |
           if [ -n "$DATE" ]; then npm run daily -- --date "$DATE"; else npm run daily; fi
 
+      # A third-party outage here must not hold back the weather snapshot; the next run catches up.
+      - name: Compare with airport observations
+        continue-on-error: true
+        run: npm run observe
+
       - name: Commit the snapshot if the data changed
         env:
           LABEL: ${{ steps.pipeline.outputs.label }}

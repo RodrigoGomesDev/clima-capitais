@@ -52,4 +52,5 @@ export const HTTP_DEFAULTS = {
   maxDelayMs: 15_000,
   concurrency: 4,
   userAgent: 'clima-capitais/0.1 (+https://github.com/RodrigoGomesDev/clima-capitais)',
+  observationUserAgent: 'clima-capitais/0.1',
 } as const;

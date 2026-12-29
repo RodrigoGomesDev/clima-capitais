@@ -3,9 +3,10 @@ import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { CITIES } from './cities.js';
 import { OPEN_METEO, RUN_TIMEZONE } from './config.js';
-import { assertIsoDate, daysBetween, lastCompleteDay, localDate } from './dates.js';
+import { assertIsoDate, dateRange, daysBetween, lastCompleteDay, localDate } from './dates.js';
 import { Lake } from './load/lake.js';
 import { writeManifest } from './manifest.js';
+import { daysToObserve, observe } from './observe/observe.js';
 import { pendingDays, runPipeline, type RunResult } from './pipeline.js';
 import { transform } from './transform/run.js';
 import { renderSummary } from './validate/summary.js';
@@ -15,6 +16,8 @@ const log = (message: string) => process.stderr.write(`[${new Date().toISOString
 const USAGE = `Usage:
   npm run daily [-- --date YYYY-MM-DD]          previous full day in ${RUN_TIMEZONE} by default
   npm run backfill -- --from YYYY-MM-DD --to YYYY-MM-DD
+  npm run observe [-- --from D --to D]          airport observations and model verification;
+                                                by default the lake days still without them
   npm run transform                             rebuild marts and manifest from the lake
 Options: --data <dir> (default: ./data)`;
 
@@ -60,6 +63,22 @@ async function main(): Promise<number> {
       const t = await transform(lake);
       const m = await writeManifest(lake);
       log(`transform: ${t.models.join(', ')} → ${JSON.stringify({ ...t.outputs, ...m })}`);
+      return 0;
+    } finally {
+      lake.close();
+    }
+  }
+
+  if (command === 'observe') {
+    if (!values.from !== !values.to) throw new Error(`observe needs both --from and --to, or neither\n\n${USAGE}`);
+    const dates = values.from && values.to
+      ? dateRange(assertIsoDate(values.from, '--from'), assertIsoDate(values.to, '--to'))
+      : await daysToObserve(root);
+    const lake = await Lake.open(root);
+    try {
+      const result = await observe(lake, { dates, log });
+      const changed = Object.values(result.partitions).filter((s) => s === 'created' || s === 'updated').length;
+      log(`observe: ${dates.length} days, ${changed} partitions changed, verification ${result.verification}`);
       return 0;
     } finally {
       lake.close();
