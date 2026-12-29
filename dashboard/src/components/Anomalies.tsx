@@ -1,4 +1,5 @@
 import type { Lake } from '../db';
+import { ANOMALIES_SQL } from '../queries';
 import { fmt, METRIC_LABELS, METRIC_UNITS, shortDate } from '../scales';
 import { useQuery } from '../useQuery';
 import { SqlPeek } from './SqlPeek';
@@ -12,19 +13,13 @@ interface AnomalyRow {
   baseline_mean: number;
   baseline_std: number;
   z_score: number;
+  total: number;
 }
 
-const SQL = `SELECT date::VARCHAR AS date, uf, city, metric, value,
-       baseline_mean, baseline_std, z_score
-FROM anomalies
-WHERE is_anomaly
-  AND date > (SELECT max(date) FROM anomalies) - INTERVAL 7 DAY
-ORDER BY date DESC, abs(z_score) DESC
-LIMIT 12`;
-
 export function Anomalies({ lake, onSelect }: { lake: Lake | undefined; onSelect: (uf: string) => void }) {
-  const { result, error } = useQuery<AnomalyRow>(lake, SQL);
+  const { result, error } = useQuery<AnomalyRow>(lake, ANOMALIES_SQL);
   const rows = result?.rows ?? [];
+  const total = rows[0]?.total ?? 0;
   return (
     <section className="panel" aria-labelledby="anom-title">
       <header className="panel-head">
@@ -32,6 +27,7 @@ export function Anomalies({ lake, onSelect }: { lake: Lake | undefined; onSelect
       </header>
       <p className="panel-note">
         Days at least two standard deviations away from the capital's own previous 30 days (needs 14+ baseline days).
+        {total > rows.length ? ` The ${rows.length} largest |z| of ${total}.` : ''}
       </p>
       {result && rows.length === 0 ? (
         <p className="empty">No anomalies in the last 7 days.</p>

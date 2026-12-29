@@ -71,7 +71,7 @@ export function App() {
           <div><span className="kicker">Coldest</span><strong>{fmt(latest.national.temp_min_c)}°</strong><span>{latest.rankings.coldest?.[0]?.city}</span></div>
           <div><span className="kicker">Worst air (US AQI)</span><strong>{fmt(latest.national.us_aqi_max, 0)}</strong><span>{latest.rankings.highest_us_aqi?.[0]?.city}</span></div>
           <div><span className="kicker">Average PM2.5</span><strong>{fmt(latest.national.pm2_5_mean)}</strong><span>µg/m³ across capitals</span></div>
-          <div><span className="kicker">Anomalies today</span><strong>{latest.anomalies.length}</strong><span>vs 30-day baseline</span></div>
+          <div><span className="kicker">Anomalies, latest day</span><strong>{latest.anomalies.length}</strong><span>vs 30-day baseline</span></div>
         </section>
       )}
 

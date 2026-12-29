@@ -1,6 +1,7 @@
 import * as duckdb from '@duckdb/duckdb-wasm';
 import ehWorker from '@duckdb/duckdb-wasm/dist/duckdb-browser-eh.worker.js?url';
 import ehWasm from '@duckdb/duckdb-wasm/dist/duckdb-eh.wasm?url';
+import { OPEN_CONFIG, prefetchFor, type Dataset } from './engine';
 import type { Manifest, QueryResult, Row } from './types';
 
 /** Where the lake is served from: `<base>/data/`, next to the app. */
@@ -32,9 +33,7 @@ export async function openLake(manifest: Manifest): Promise<Lake> {
   const worker = new Worker(ehWorker);
   const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
   await db.instantiate(ehWasm);
-  // Every file in the lake is small (tens of KB), so one plain GET per file is much faster than
-  // DuckDB's default HEAD + several range requests, especially for queries that touch all days.
-  await db.open({ filesystem: { reliableHeadRequests: true, forceFullHTTPReads: true } });
+  await db.open(OPEN_CONFIG);
   const conn = await db.connect();
 
   const files = [
@@ -58,15 +57,15 @@ export async function openLake(manifest: Manifest): Promise<Lake> {
   const version = String(versionTable.getChildAt(0)?.get(0) ?? '');
 
   /*
-   * DuckDB-WASM reads registered URLs one file at a time, so the first query over `hourly`
-   * (one file per day) would pay one round trip per partition in sequence. Instead, the first
-   * time a query mentions `hourly`, download all its partitions in parallel and hand DuckDB the
-   * bytes under the same names. The views and the SQL stay exactly the same.
+   * DuckDB-WASM reads registered URLs one file at a time, so the first query over `daily` or
+   * `hourly` (one file per day) would pay one round trip per partition in sequence. Instead, the
+   * first time a query mentions either, download all its partitions in parallel and hand DuckDB
+   * the bytes under the same names. The views and the SQL stay exactly the same.
    */
-  let hourlyReady: Promise<void> | undefined;
-  const warmHourly = () =>
-    (hourlyReady ??= Promise.all(
-      manifest.datasets.hourly.map(async (p) => {
+  const ready: Partial<Record<Dataset, Promise<void>>> = {};
+  const warm = (dataset: Dataset) =>
+    (ready[dataset] ??= Promise.all(
+      manifest.datasets[dataset].map(async (p) => {
         const res = await fetch(new URL(p.path, DATA_URL));
         if (!res.ok) throw new Error(`GET ${p.path}: HTTP ${res.status}`);
         await db.registerFileBuffer(p.path, new Uint8Array(await res.arrayBuffer()));
@@ -74,7 +73,7 @@ export async function openLake(manifest: Manifest): Promise<Lake> {
     ).then(
       () => undefined,
       (err: unknown) => {
-        hourlyReady = undefined; // let the next query retry
+        delete ready[dataset]; // let the next query retry
         throw err;
       },
     ));
@@ -84,7 +83,7 @@ export async function openLake(manifest: Manifest): Promise<Lake> {
   const query = <T = Row>(sql: string): Promise<QueryResult<T>> => {
     const run = queue.then(async () => {
       const t0 = performance.now();
-      if (/\bhourly\b/i.test(sql)) await warmHourly();
+      await Promise.all(prefetchFor(sql).map(warm));
       const table = await conn.query(sql);
       const ms = performance.now() - t0;
       const columns = table.schema.fields.map((f) => f.name);
