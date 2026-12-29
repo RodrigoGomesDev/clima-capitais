@@ -12,7 +12,11 @@ export interface Lake {
   /** The SQL that created the views, shown in the UI. */
   setupSql: string;
   version: string;
+  /** Whether the lake holds the station comparison. */
+  hasVerification: boolean;
 }
+
+const VERIFICATION = 'marts/verification.parquet';
 
 /** Arrow values → plain JSON-ish values (BigInt counts become numbers, dates ISO strings). */
 function plain(value: unknown): unknown {
@@ -43,6 +47,10 @@ export async function openLake(manifest: Manifest): Promise<Lake> {
   ];
   await Promise.all(files.map((f) => db.registerFileURL(f, new URL(f, DATA_URL).toString(), duckdb.DuckDBDataProtocol.HTTP, false)));
 
+  // Written by `npm run observe`, apart from the manifest: a lake may not have it yet.
+  const hasVerification = (await fetch(new URL(VERIFICATION, DATA_URL), { method: 'HEAD' })).ok;
+  if (hasVerification) await db.registerFileURL(VERIFICATION, new URL(VERIFICATION, DATA_URL).toString(), duckdb.DuckDBDataProtocol.HTTP, false);
+
   const hive = `hive_partitioning = true, hive_types = {'date': DATE}`;
   const setupSql = [
     `CREATE VIEW daily AS\nSELECT * FROM read_parquet(${fileList(manifest.datasets.daily.map((p) => p.path))}, ${hive});`,
@@ -50,6 +58,7 @@ export async function openLake(manifest: Manifest): Promise<Lake> {
     `CREATE VIEW rolling_7d AS SELECT * FROM 'marts/rolling_7d.parquet';`,
     `CREATE VIEW anomalies AS SELECT * FROM 'marts/anomalies.parquet';`,
     `CREATE VIEW rankings AS SELECT * FROM 'marts/rankings.parquet';`,
+    ...(hasVerification ? [`CREATE VIEW verification AS SELECT * FROM '${VERIFICATION}';`] : []),
   ].join('\n\n');
   for (const statement of setupSql.split(';').map((s) => s.trim()).filter(Boolean)) await conn.query(statement);
 
@@ -109,7 +118,7 @@ export async function openLake(manifest: Manifest): Promise<Lake> {
     return run;
   };
 
-  return { query, setupSql, version };
+  return { query, setupSql, version, hasVerification };
 }
 
 export async function fetchJson<T>(path: string): Promise<T> {

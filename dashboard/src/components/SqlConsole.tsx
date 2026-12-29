@@ -85,7 +85,7 @@ export function SqlConsole({ lake, setupSql }: { lake: Lake | undefined; setupSq
       </header>
       <p className="panel-note">
         DuckDB runs in this tab and reads the Parquet files over HTTP. Views: <code>daily</code>, <code>hourly</code>,{' '}
-        <code>rolling_7d</code>, <code>anomalies</code>, <code>rankings</code>.
+        <code>rolling_7d</code>, <code>anomalies</code>, <code>rankings</code>, <code>verification</code>.
       </p>
       <div className="chips" role="group" aria-label="Example queries">
         {EXAMPLES.map((e) => (

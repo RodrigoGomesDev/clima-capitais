@@ -55,6 +55,8 @@ data/
 ├── marts/rolling_7d.parquet                 7-day rolling averages per capital
 ├── marts/anomalies.parquet                  every metric scored against its 30-day baseline
 ├── marts/rankings.parquet                   daily rankings (most polluted, hottest, …)
+├── observed/date=2026-12-17/part.parquet    airport METAR readings of that day, by local hour
+├── marts/verification.parquet               model error against those readings
 ├── marts/latest.json, quality_history.json  small JSON for the page header and quality panel
 ├── marts/badge.json                         shields.io endpoint for the README "data" badge and the page masthead
 └── manifest.json                            list of partitions with row counts and SHA-256
@@ -109,6 +111,31 @@ workflow never commits it.
 Failing checks list a few offending values (`AC 2026-12-05T03:00 temperature_c=57.2`), so a red run is
 debuggable from the job summary alone. Reports contain no timestamps, so they only change when the
 data does.
+
+## Verification against weather stations
+
+The lake holds model estimates. `npm run observe` measures how far they are from measurements:
+
+- **Ground truth:** routine METAR reports of one airport per capital
+  ([`src/observe/stations.ts`](src/observe/stations.ts)), from the
+  [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml).
+- **Contract:** the CSV header and every value are checked; implausible readings become null; the
+  report closest to each full hour (within 10 minutes) is assigned to the capital's local hour.
+- **Lake:** `data/observed/date=…/part.parquet` (temperature, dew point, wind), one row per capital and
+  local hour with a report. Nothing is written unless all stations answer, and a partition is never
+  replaced by one with fewer rows.
+- **Mart:** `data/marts/verification.parquet` ([`sql/verification.sql`](sql/verification.sql)): per
+  capital and day, matched hours, bias, MAE and mean squared error (model minus station), observed and
+  model extremes over the matched hours.
+- **Schedule:** a separate step of the daily workflow, allowed to fail without holding back the
+  snapshot. It covers the days still without observations and re-reads the newest two.
+
+History was backfilled with `npm run observe -- --from 2026-11-04 --to 2026-12-28`. Over that range:
+35,299 matched hours, temperature MAE 1.00 °C, bias −0.11 °C.
+
+Limits: the airport is not the model's point (1 to 20 km apart), METAR temperature is reported in
+whole degrees, and Belo Horizonte's station (SBBH) does not report all day. Precipitation and air
+quality are not verified.
 
 ## Idempotency and backfill
 
@@ -217,20 +244,21 @@ npm run daily                                    # previous full day in São Pau
 npm run daily -- --date 2026-12-17               # a specific day
 npm run backfill -- --from 2026-11-04 --to 2026-12-16
 npm run transform                                # rebuild marts + manifest only
+npm run observe                                  # station observations + verification mart
 
-npm run lint && npm run typecheck && npm test    # 49 tests, HTTP is mocked
+npm run lint && npm run typecheck && npm test    # tests run with HTTP mocked
 npm run dev                                      # dashboard at http://localhost:5180/clima-capitais/
 npm run build && npm run preview                 # production build at http://localhost:4180/clima-capitais/
 ```
 
 The dashboard copies `data/` next to the app at build time, so it reads exactly the files in the
 repository. Every panel has a "show query" toggle with the SQL and its run time, and the console at
-the bottom accepts any DuckDB SQL against the views `daily`, `hourly`, `rolling_7d`, `anomalies` and
-`rankings`.
+the bottom accepts any DuckDB SQL against the views `daily`, `hourly`, `rolling_7d`, `anomalies`,
+`rankings` and `verification`.
 
 ## Limitations
 
-- **Model data, not measurements.** Weather comes from Open-Meteo's forecast models for past days
+- **Model data, not measurements.** See the station comparison above for the size of the error. Weather comes from Open-Meteo's forecast models for past days
   (best-match blend), and air quality from CAMS global forecasts at roughly 40 km resolution. They
   are good for comparing capitals and spotting trends, not a substitute for local monitoring
   stations.
@@ -247,7 +275,8 @@ Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Air-quality data from the
 [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api), based on the
 Copernicus Atmosphere Monitoring Service (CAMS). The data in `data/` is derived from those sources
-and is shared under the same CC BY 4.0 terms. Municipality codes are from IBGE.
+and is shared under the same CC BY 4.0 terms. Station reports
+(`data/observed/`) are airport METARs as archived by the Iowa Environmental Mesonet. Municipality codes are from IBGE.
 
 ## License
 
