@@ -16,7 +16,7 @@ export interface PartitionEntry {
   sha256: string;
 }
 
-async function partitionDates(root: string, dataset: Dataset): Promise<string[]> {
+export async function partitionDates(root: string, dataset: Dataset): Promise<string[]> {
   const dir = join(root, dataset);
   if (!existsSync(dir)) return [];
   return (await readdir(dir))

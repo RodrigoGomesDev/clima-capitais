@@ -55,6 +55,8 @@ data/
 ├── marts/rolling_7d.parquet                 7-day rolling averages per capital
 ├── marts/anomalies.parquet                  every metric scored against its 30-day baseline
 ├── marts/rankings.parquet                   daily rankings (most polluted, hottest, …)
+├── observed/date=2026-12-17/part.parquet    airport METAR readings of that day, by local hour
+├── marts/verification.parquet               model error against those readings
 ├── marts/latest.json, quality_history.json  small JSON for the page header and quality panel
 ├── marts/badge.json                         shields.io endpoint for the README "data" badge and the page masthead
 └── manifest.json                            list of partitions with row counts and SHA-256
@@ -62,7 +64,8 @@ data/
 
 A "day" is the **local calendar day of each capital** (Rio Branco is UTC-5, Manaus UTC-4, most of
 the coast UTC-3), so daily maxima and minima mean what you expect. The run targets the previous full
-day in `America/Sao_Paulo`; at 06:17 there, that day has ended everywhere in Brazil.
+day; the 06:17 São Paulo schedule is late enough for it to have ended in every capital, and a manual
+run made too early for the western capitals fails its freshness check.
 
 **Hourly** columns: `schema_version, uf, city, ibge_code, time_local, hour, utc_offset_seconds,
 temperature_c, relative_humidity_pct, apparent_temperature_c, precipitation_mm, wind_speed_kmh,
@@ -101,13 +104,38 @@ workflow never commits it.
 | range | `range.pollutants` | PM2.5, PM10, O₃, NO₂ non-negative and below a sanity cap |
 | range | `range.aqi` | European and US AQI within 0..500 |
 | uniqueness | `uniqueness.hourly`, `uniqueness.daily` | no duplicate `(uf, time_local)` / `uf` |
-| consistency | `consistency.daily_vs_hourly` | API daily max/min agree with the hourly series (±1.5 °C), max ≥ min |
-| freshness | `freshness.complete_day` | the target day is over in São Paulo (never today or the future) |
+| consistency | `consistency.daily_vs_hourly` | API daily max/min are not inside the hourly range (beyond rounding) nor more than 4 °C outside it, max ≥ min |
+| freshness | `freshness.complete_day` | the target day is over in every capital, including Rio Branco (UTC-5) |
 | freshness | `freshness.last_hour` | every capital has temperature and US AQI at 23:00 |
 
 Failing checks list a few offending values (`AC 2026-12-05T03:00 temperature_c=57.2`), so a red run is
 debuggable from the job summary alone. Reports contain no timestamps, so they only change when the
 data does.
+
+## Verification against weather stations
+
+The lake holds model estimates. `npm run observe` measures how far they are from measurements:
+
+- **Ground truth:** routine METAR reports of one airport per capital
+  ([`src/observe/stations.ts`](src/observe/stations.ts)), from the
+  [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml).
+- **Contract:** the CSV header and every value are checked; implausible readings become null; the
+  report closest to each full hour (within 10 minutes) is assigned to the capital's local hour.
+- **Lake:** `data/observed/date=…/part.parquet` (temperature, dew point, wind), one row per capital and
+  local hour with a report. Nothing is written unless all stations answer, and a partition is never
+  replaced by one with fewer rows.
+- **Mart:** `data/marts/verification.parquet` ([`sql/verification.sql`](sql/verification.sql)): per
+  capital and day, matched hours, bias, MAE and mean squared error (model minus station), observed and
+  model extremes over the matched hours.
+- **Schedule:** a separate step of the daily workflow, allowed to fail without holding back the
+  snapshot. It covers the days still without observations and re-reads the newest two.
+
+History was backfilled with `npm run observe -- --from 2026-11-04 --to 2026-12-28`. Over that range:
+35,299 matched hours, temperature MAE 1.00 °C, bias −0.11 °C.
+
+Limits: the airport is not the model's point (1 to 20 km apart), METAR temperature is reported in
+whole degrees, and Belo Horizonte's station (SBBH) does not report all day. Precipitation and air
+quality are not verified.
 
 ## Idempotency and backfill
 
@@ -184,7 +212,10 @@ This repository is updated by a schedule, and the commits say so:
 
 - [`.github/workflows/daily.yml`](.github/workflows/daily.yml) runs every day at 09:17 UTC
   (06:17 in São Paulo) and on manual dispatch (optionally for a given `date`).
-- It runs `npm run daily`. If any quality check fails, the job fails, the summary shows which checks
+- It runs `npm run daily`. Besides the previous day, the run loads any earlier day a skipped or
+  failed run left out of the lake (as far back as the source serves). Only the target day can fail
+  the run; an older day that still does not pass is reported and stays out.
+- If any quality check of the target day fails, the job fails, the summary shows which checks
   and values, and **nothing is committed**.
 - If the data changed, it commits `data/` with the message
   `data: snapshot YYYY-MM-DD (N rows, M checks passed)`. **These data commits are made by the
@@ -197,8 +228,8 @@ This repository is updated by a schedule, and the commits say so:
   never turns red: a broken pipeline shows up as a date that stops moving, next to a red
   `daily` badge.
 - The dashboard masthead reads the same `badge.json` and also compares the newest day with the day
-  the lake should hold by now (yesterday in São Paulo, from 12:00 UTC on, which leaves room for a
-  late scheduled run). When runs are missing it says how many days behind the data is and links to
+  the lake should hold by now (the previous day, from 22:00 UTC on: GitHub queues scheduled runs for
+  hours). When runs are missing it says how many days behind the data is and links to
   the workflow runs, so a stalled pipeline is visible on the page too, not only in the README.
 - [`pages.yml`](.github/workflows/pages.yml) rebuilds the dashboard after each successful daily run.
   [`ci.yml`](.github/workflows/ci.yml) runs lint, typecheck, tests and the build on every code change.
@@ -213,20 +244,21 @@ npm run daily                                    # previous full day in São Pau
 npm run daily -- --date 2026-12-17               # a specific day
 npm run backfill -- --from 2026-11-04 --to 2026-12-16
 npm run transform                                # rebuild marts + manifest only
+npm run observe                                  # station observations + verification mart
 
-npm run lint && npm run typecheck && npm test    # 49 tests, HTTP is mocked
+npm run lint && npm run typecheck && npm test    # tests run with HTTP mocked
 npm run dev                                      # dashboard at http://localhost:5180/clima-capitais/
 npm run build && npm run preview                 # production build at http://localhost:4180/clima-capitais/
 ```
 
 The dashboard copies `data/` next to the app at build time, so it reads exactly the files in the
 repository. Every panel has a "show query" toggle with the SQL and its run time, and the console at
-the bottom accepts any DuckDB SQL against the views `daily`, `hourly`, `rolling_7d`, `anomalies` and
-`rankings`.
+the bottom accepts any DuckDB SQL against the views `daily`, `hourly`, `rolling_7d`, `anomalies`,
+`rankings` and `verification`.
 
 ## Limitations
 
-- **Model data, not measurements.** Weather comes from Open-Meteo's forecast models for past days
+- **Model data, not measurements.** See the station comparison above for the size of the error. Weather comes from Open-Meteo's forecast models for past days
   (best-match blend), and air quality from CAMS global forecasts at roughly 40 km resolution. They
   are good for comparing capitals and spotting trends, not a substitute for local monitoring
   stations.
@@ -243,7 +275,8 @@ Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Air-quality data from the
 [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api), based on the
 Copernicus Atmosphere Monitoring Service (CAMS). The data in `data/` is derived from those sources
-and is shared under the same CC BY 4.0 terms. Municipality codes are from IBGE.
+and is shared under the same CC BY 4.0 terms. Station reports
+(`data/observed/`) are airport METARs as archived by the Iowa Environmental Mesonet. Municipality codes are from IBGE.
 
 ## License
 

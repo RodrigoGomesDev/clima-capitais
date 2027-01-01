@@ -1,11 +1,11 @@
 import { join } from 'node:path';
 import { CITIES, type City } from './cities.js';
-import { RUN_TIMEZONE } from './config.js';
-import { dateRange, previousDay } from './dates.js';
+import { OPEN_METEO } from './config.js';
+import { addDays, dateRange, lastCompleteDay } from './dates.js';
 import { extract, type ExtractOptions } from './extract/openMeteo.js';
 import { writeJsonIfChanged, type WriteStatus } from './load/files.js';
 import { Lake, type PartitionWrite } from './load/lake.js';
-import { writeManifest } from './manifest.js';
+import { partitionDates, writeManifest } from './manifest.js';
 import { toDailyRow, toHourlyRows } from './normalize.js';
 import { transform } from './transform/run.js';
 import { validateDay, type QualityReport } from './validate/checks.js';
@@ -17,6 +17,10 @@ export interface RunOptions {
   to: string;
   mode: 'daily' | 'backfill';
   now?: Date;
+  /** Days to load within [from, to]; every day of the window by default. */
+  dates?: readonly string[];
+  /** Day that decides `ok`; by default every loaded day has to pass. */
+  required?: string;
   cities?: readonly City[];
   http?: ExtractOptions;
   log?: (message: string) => void;
@@ -32,6 +36,21 @@ export interface RunResult {
   checksTotal: number;
 }
 
+/** Days to catch up are limited to what the source still serves, with a margin for the run itself. */
+const CATCH_UP_DAYS = OPEN_METEO.maxPastDays - 2;
+
+/**
+ * Days a scheduled run loads when its target is `target`: the target itself and every earlier day,
+ * from the start of the lake, that a skipped or failed run left without a partition.
+ */
+export async function pendingDays(root: string, target: string): Promise<string[]> {
+  const loaded = new Set(await partitionDates(root, 'daily'));
+  const [first] = [...loaded].sort();
+  if (!first || first >= target) return [target];
+  const oldest = addDays(target, -CATCH_UP_DAYS);
+  return dateRange(first > oldest ? first : oldest, target).filter((d) => d === target || !loaded.has(d));
+}
+
 /**
  * Extract → validate → load → transform for every day in [from, to].
  *
@@ -43,8 +62,8 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
   const cities = options.cities ?? CITIES;
   const log = options.log ?? (() => undefined);
   const now = options.now ?? new Date();
-  const latestCompleteDate = previousDay(now, RUN_TIMEZONE);
-  const dates = dateRange(options.from, options.to);
+  const latestCompleteDate = lastCompleteDay(now, cities.map((c) => c.timezone));
+  const dates = options.dates ?? dateRange(options.from, options.to);
 
   log(`extract: ${cities.length} capitals, ${options.from}..${options.to}`);
   const raw = await extract(cities, { from: options.from, to: options.to }, { ...options.http, log });
@@ -93,7 +112,7 @@ export async function runPipeline(options: RunOptions): Promise<RunResult> {
     log(`transform: ${t.models.length} models, latest date ${t.latestDate ?? 'none'}`);
 
     return {
-      ok: reports.every((r) => r.status === 'passed'),
+      ok: reports.every((r) => r.status === 'passed' || (options.required !== undefined && r.date !== options.required)),
       reports,
       partitions,
       outputs,

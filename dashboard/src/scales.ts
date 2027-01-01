@@ -57,7 +57,7 @@ export const SCALES: Record<Metric, Scale> = {
     title: 'Max temperature',
     column: 'temp_max_c',
     unit: '°C',
-    note: 'Highest hourly 2 m air temperature of the local day.',
+    note: 'Daily maximum 2 m air temperature of the local day; can exceed the highest hourly value.',
     bins: [
       { max: 22, color: '#fdebd6', label: '≤ 22', ink: DARK },
       { max: 26, color: '#f8c99b', label: '22–26', ink: DARK },

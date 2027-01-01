@@ -42,6 +42,7 @@
     "daily": "tsx src/cli.ts daily",
     "backfill": "tsx src/cli.ts backfill",
     "transform": "tsx src/cli.ts transform",
+    "observe": "tsx src/cli.ts observe",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

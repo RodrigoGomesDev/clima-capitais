@@ -41,6 +41,15 @@ describe('runPipeline (end to end with mocked HTTP)', () => {
     expect(Object.values(again.outputs).every((s) => s === 'unchanged')).toBe(true);
   });
 
+  it('does not load a day that is over in São Paulo but still running in Rio Branco', async () => {
+    const api = fakeOpenMeteo(CITIES);
+    // 00:30 on the 19th in São Paulo, 22:30 on the 18th in Rio Branco: two hours are still forecast.
+    const now = new Date('2026-12-19T03:30:00Z');
+    const result = await runPipeline({ root, from: '2026-12-18', to: '2026-12-18', mode: 'daily', now, http: { fetch: api.fetch }, log: silent });
+    expect(result.ok).toBe(false);
+    expect(result.partitions).toHaveLength(0);
+  });
+
   it('does not load a day that fails its checks, but still writes its report', async () => {
     const api = fakeOpenMeteo(CITIES);
     const broken = (url: string) =>

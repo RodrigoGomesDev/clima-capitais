@@ -6,6 +6,7 @@ import { FreshnessLine } from './components/FreshnessLine';
 import { Quality } from './components/Quality';
 import { Rankings } from './components/Rankings';
 import { SqlConsole } from './components/SqlConsole';
+import { Verification } from './components/Verification';
 import { fetchJson, openLake, type Lake } from './db';
 import { fmt, shortDate } from './scales';
 import type { Badge, Latest, Manifest, QualityRun } from './types';
@@ -71,7 +72,7 @@ export function App() {
           <div><span className="kicker">Coldest</span><strong>{fmt(latest.national.temp_min_c)}°</strong><span>{latest.rankings.coldest?.[0]?.city}</span></div>
           <div><span className="kicker">Worst air (US AQI)</span><strong>{fmt(latest.national.us_aqi_max, 0)}</strong><span>{latest.rankings.highest_us_aqi?.[0]?.city}</span></div>
           <div><span className="kicker">Average PM2.5</span><strong>{fmt(latest.national.pm2_5_mean)}</strong><span>µg/m³ across capitals</span></div>
-          <div><span className="kicker">Anomalies today</span><strong>{latest.anomalies.length}</strong><span>vs 30-day baseline</span></div>
+          <div><span className="kicker">Anomalies, latest day</span><strong>{latest.anomalies.length}</strong><span>vs 30-day baseline</span></div>
         </section>
       )}
 
@@ -81,6 +82,7 @@ export function App() {
         <Rankings lake={lake} onSelect={setCity} />
         <Anomalies lake={lake} onSelect={setCity} />
         <Quality runs={quality} />
+        <Verification lake={lake} onSelect={setCity} />
         <SqlConsole lake={lake} setupSql={lake?.setupSql} />
       </main>
 
@@ -97,7 +99,8 @@ export function App() {
           <p>
             Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, licensed under{' '}
             <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Air quality from the Open-Meteo Air Quality API,
-            based on Copernicus Atmosphere Monitoring Service (CAMS) forecasts. Values are model estimates, not station measurements.
+            based on Copernicus Atmosphere Monitoring Service (CAMS) forecasts. Values are model estimates; temperature and wind are compared with airport reports from the{' '}
+            <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a>.
           </p>
         </div>
         <div>

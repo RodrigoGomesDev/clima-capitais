@@ -17,8 +17,10 @@ export function Quality({ runs }: { runs: QualityRun[] | undefined }) {
       {latest && (
         <p className="quality-latest">
           <span className={`badge badge-${latest.status}`}>{latest.status === 'passed' ? '✓ passed' : '✕ failed'}</span>
-          Latest day <strong>{shortDate(latest.date)}</strong>: {latest.passed}/{latest.total} checks passed
-          {latest.warned ? `, ${latest.warned} warning${latest.warned > 1 ? 's' : ''}` : ''}, {latest.rows.toLocaleString('en')} rows.{' '}
+          <span>
+            Latest day <strong>{shortDate(latest.date)}</strong>: {latest.passed}/{latest.total} checks passed
+            {latest.warned ? `, ${latest.warned} warning${latest.warned > 1 ? 's' : ''}` : ''}, {latest.rows.toLocaleString('en')} rows.
+          </span>
           <a href={new URL(`quality/${latest.date}.json`, DATA_URL).toString()}>Full report</a>
         </p>
       )}
